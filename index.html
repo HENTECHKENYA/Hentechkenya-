@@ -1,2013 +1,2183 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HENTECH | Enterprise Asset Management & Solutions</title>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-<style>
-:root {
---bg: #f8fafc;
---surface: rgba(255, 255, 255, 0.85);
---surface-light: rgba(241, 245, 249, 0.95);
---primary: #0070f3;
---secondary: #0ea5e9;
---accent: #10b981;
---danger: #ef4444;
---text-main: #0f172a;
---text-dim: #64748b;
---border: rgba(15, 23, 42, 0.08);
---hentech-lightblue: #0284c7;
---poultry-gold: #d97706;
---bakery-orange: #b45309;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hentect Agro Market | Livestock & Crop Marketplace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #126b33;          /* Rich Agricultural Emerald Green */
+            --primary-light: #16a34a;    /* Vibrant Leaf Green */
+            --primary-dark: #093c1c;     /* Deep Forest Green */
+            --primary-soft: #eaf6ee;     /* Soft Mint Green Tint */
+            --accent: #f59e0b;           /* Harvest Gold Accent */
+            --accent-hover: #d97706;
+            --dark: #071c10;             /* Deep Organic Forest Dark */
+            --bg: #f1f8f4;               /* Fresh Light Green-White Backdrop */
+            --card-bg: #ffffff;
+            --border: #cde0d4;
+            --text: #0f291a;
+            --muted: #4b6b58;
+            --mpesa: #43b02a;
+            --whatsapp: #25d366;
+            --shadow-sm: 0 2px 8px rgba(7, 28, 16, 0.05);
+            --shadow-md: 0 8px 24px rgba(7, 28, 16, 0.09);
+            --shadow-lg: 0 16px 36px rgba(7, 28, 16, 0.14);
+        }
 
-* { box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
 
-body {
-background-image: linear-gradient(rgba(248, 250, 252, 0.9), rgba(241, 245, 249, 0.93)), url('https://images.unsplash.com/photo-1618005182384-a83a8bd575be?w=1920&auto=format&fit=crop&q=80');
-background-size: cover;
-background-position: center;
-background-attachment: fixed;
-background-repeat: no-repeat;
-color: var(--text-main);
-min-height: 100vh;
-padding: 16px;
-font-size: 0.85rem;
-line-height: 1.6;
-scrollbar-width: thin;
-}
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
 
-.container { width: 100%; max-width: 1200px; margin: 0 auto; }
+        body {
+            background-color: var(--bg);
+            background-image: radial-gradient(#c6e2d0 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+            color: var(--text);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
 
-.hentech-showcase-header {
-text-align: center;
-padding: 40px 20px 20px 20px;
-margin-bottom: 32px;
-background: transparent;
-border-radius: 16px;
-}
-.hentech-title {
-font-size: 2.8rem;
-font-weight: 800;
-color: var(--hentech-lightblue);
-margin: 0 0 8px 0;
-letter-spacing: 4px;
-text-transform: uppercase;
-text-shadow: 0 2px 10px rgba(2, 132, 199, 0.1);
-}
-.hentech-motto {
-font-size: 1.1rem;
-font-weight: 600;
-color: var(--accent);
-font-style: italic;
-margin: 0 0 16px 0;
-letter-spacing: 1px;
-}
-.hentech-intro {
-max-width: 700px;
-margin: 0 auto 24px auto;
-color: #334155;
-font-size: 0.95rem;
-line-height: 1.6;
-font-weight: 400;
-}
+        /* Welcome Intro Splash Overlay (4 Seconds Word Animation) */
+        #welcomeOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 99999;
+            background: linear-gradient(135deg, #071c10 0%, #093c1c 55%, #126b33 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            color: #ffffff;
+            opacity: 1;
+            transition: opacity 0.65s ease;
+        }
 
-/* Redesigned Integrated Social Card Integration to single horizontal row layout */
-.social-matrix-card {
-background: rgba(255, 255, 255, 0.7);
-border: 1px solid var(--border);
-padding: 16px;
-border-radius: 12px;
-max-width: 100%;
-margin: 24px auto 0 auto;
-backdrop-filter: blur(8px);
-box-shadow: 0 4px 12px rgba(0,0,0,0.03);
-}
-.social-matrix-card h2 {
-font-size: 1rem;
-color: var(--text-main);
-margin-bottom: 2px;
-letter-spacing: 1px;
-text-transform: uppercase;
-}
-.social-matrix-card .handle {
-font-size: 0.75rem;
-color: var(--text-dim);
-margin-bottom: 12px;
-font-weight: 500;
-display: block;
-}
-.social-grid {
-display: grid;
-grid-template-columns: repeat(8, 1fr);
-gap: 8px;
-}
-@media (max-width: 900px) {
-.social-grid { grid-template-columns: repeat(4, 1fr); }
-}
-@media (max-width: 560px) {
-.social-grid { grid-template-columns: repeat(2, 1fr); }
-}
-.social-btn {
-display: flex;
-align-items: center;
-justify-content: center;
-gap: 6px;
-padding: 8px;
-border-radius: 6px;
-text-decoration: none;
-color: white;
-font-size: 0.72rem;
-font-weight: 600;
-transition: opacity 0.2s ease, transform 0.1s ease;
-}
-.social-btn:hover { opacity: 0.85; }
-.social-btn:active { transform: scale(0.97); }
-.social-btn i { font-size: 0.85rem; }
+        #welcomeOverlay.hide-welcome {
+            opacity: 0;
+            pointer-events: none;
+        }
 
-/* Brand Colors mapping */
-.facebook { background-color: #1877F2; }
-.x-twitter { background-color: #0f172a; border: 1px solid rgba(0,0,0,0.1); }
-.instagram { background-color: #E1306C; }
-.linkedin { background-color: #0077B5; }
-.youtube { background-color: #FF0000; }
-.tiktok { background-color: #000000; border: 1px solid rgba(0,0,0,0.1); }
-.whatsapp { background-color: #25D366; }
-.github { background-color: #24292E; border: 1px solid rgba(0,0,0,0.1); }
+        .welcome-icon {
+            font-size: 3rem;
+            width: 90px;
+            height: 90px;
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 2px solid #4ade80;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 22px;
+            animation: welcomeBounce 1.4s ease infinite;
+        }
 
-.menu-trigger {
-position: absolute;
-top: 20px;
-left: 20px;
-cursor: pointer;
-z-index: 1000;
-display: flex;
-flex-direction: column;
-gap: 5px;
-background: rgba(255, 255, 255, 0.8);
-padding: 8px;
-border-radius: 6px;
-border: 1px solid var(--border);
-backdrop-filter: blur(8px);
-box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-.menu-trigger span {
-display: block;
-width: 20px;
-height: 2px;
-background-color: var(--secondary);
-transition: 0.3s;
-}
-.menu-trigger:hover { border-color: var(--primary); }
+        .welcome-heading {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 2.1rem;
+            font-weight: 800;
+            line-height: 1.35;
+            max-width: 820px;
+            color: #ffffff;
+        }
 
-/* Dynamic Navigation Overlay Menu styling */
-.nav-overlay {
-position: fixed;
-top: 0;
-left: -100%;
-width: 320px;
-height: 100%;
-background: rgba(255, 255, 255, 0.98);
-border-right: 1px solid var(--border);
-box-shadow: 10px 0 30px rgba(0, 0, 0, 0.08);
-z-index: 2000;
-transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-padding: 30px 20px;
-display: flex;
-flex-direction: column;
-backdrop-filter: blur(15px);
-}
-.nav-overlay.open { left: 0; }
-.close-nav {
-align-self: flex-end;
-cursor: pointer;
-color: var(--text-dim);
-font-size: 1.2rem;
-transition: color 0.2s;
-background: none;
-border: none;
-width: auto;
-padding: 0;
-}
-.close-nav:hover { color: var(--danger); }
-.nav-section-title {
-color: var(--secondary);
-text-transform: uppercase;
-letter-spacing: 1px;
-font-size: 0.75rem;
-font-weight: 700;
-margin: 20px 0 10px 0;
-}
-.search-box-wrapper { position: relative; margin-bottom: 15px; }
-.search-box-wrapper i { position: absolute; left: 10px; top: 12px; color: var(--text-dim); }
-.search-box-wrapper input { padding-left: 32px; margin: 0; }
-.nav-link-item {
-display: flex;
-align-items: center;
-gap: 12px;
-padding: 12px;
-background: rgba(0, 0, 0, 0.02);
-border: 1px solid var(--border);
-border-radius: 8px;
-color: var(--text-main);
-text-decoration: none;
-margin-bottom: 8px;
-cursor: pointer;
-transition: 0.2s;
-font-weight: 500;
-}
-.nav-link-item:hover {
-background: rgba(0, 112, 243, 0.05);
-border-color: var(--primary);
-transform: translateX(4px);
-}
-.nav-link-item i { font-size: 1rem; width: 20px; text-align: center; }
-.nav-link-item.portal-btn-item {
-background: linear-gradient(135deg, rgba(0, 112, 243, 0.05), rgba(0, 210, 255, 0.05));
-border-color: var(--secondary);
-color: var(--hentech-lightblue);
-font-weight: 600;
-margin-top: auto;
-}
-.nav-link-item.portal-btn-item:hover {
-background: var(--primary);
-color: #fff;
-}
-.nav-backdrop {
-position: fixed;
-top: 0;
-left: 0;
-width: 100vw;
-height: 100vh;
-background: rgba(0,0,0,0.15);
-z-index: 1999;
-display: none;
-backdrop-filter: blur(3px);
-}
-.nav-backdrop.open { display: block; }
+        .welcome-word {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(18px);
+            animation: wordReveal 3.6s ease forwards;
+            animation-delay: var(--d, 0s);
+        }
 
-.card {
-background: var(--surface);
-backdrop-filter: blur(10px);
-border: 1px solid var(--border);
-border-radius: 16px;
-padding: 20px;
-margin-bottom: 24px;
-box-shadow: 0 8px 24px rgba(15,23,42,0.06);
-}
+        .welcome-word.highlight {
+            color: #4ade80;
+        }
 
-.auth-toggle { display: flex; background: rgba(0,0,0,0.03); padding: 4px; border-radius: 8px; margin-bottom: 16px; gap: 4px; }
-.auth-toggle button { background: transparent; color: var(--text-dim); padding: 8px; border: none; cursor: pointer; width: 100%; border-radius: 6px; font-size: 0.8rem; }
-.auth-toggle button.active { background: #white; box-shadow: 0 2px 6px rgba(0,0,0,0.05); color: var(--hentech-lightblue); font-weight: 600; }
+        .welcome-break {
+            flex-basis: 100%;
+            height: 0;
+        }
 
-input, select, textarea { width: 100%; padding: 10px; margin: 6px 0 12px 0; border-radius: 8px; border: 1px solid var(--border); background: #ffffff; color: var(--text-main); transition: 0.3s; font-size: 0.8rem; }
-input:focus, select:focus, textarea:focus { border-color: var(--primary); outline: none; box-shadow: 0 0 8px rgba(0, 112, 243, 0.15); }
-select option { background: #ffffff; color: var(--text-main); }
+        .welcome-loader {
+            width: 240px;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-top: 26px;
+        }
 
-button { width: 100%; padding: 10px; border-radius: 8px; border: none; font-weight: 600; cursor: pointer; transition: 0.3s; text-transform: uppercase; letter-spacing: 0.5px; font-size: 0.75rem; }
-.btn-primary { background: linear-gradient(135deg, var(--primary), #005ecf); color: white; }
-.btn-primary:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(0, 112, 243, 0.2); }
-.btn-ghost { background: rgba(0,0,0,0.02); border: 1px solid var(--border); color: var(--text-main); }
-.btn-ghost:hover { background: rgba(0,0,0,0.05); }
-.btn-danger { background: rgba(239, 68, 68, 0.05); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.15); }
-.btn-danger:hover { background: var(--danger); color: white; }
-.btn-sm { width: auto; padding: 6px 12px; font-size: 0.7rem; }
+        .welcome-loader-bar {
+            height: 100%;
+            width: 100%;
+            background: #4ade80;
+            transform-origin: left center;
+            animation: welcomeFill 4s linear forwards;
+        }
 
-.nav-header { display: flex; align-items: center; gap: 8px; margin-bottom: 16px; color: var(--secondary); cursor: pointer; font-weight: 600; font-size: 0.85rem; }
-.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 12px 0; }
-.stat-box { background: var(--surface-light); padding: 10px 14px; border-radius: 10px; border: 1px solid var(--border); }
-.stat-label { color: var(--text-dim); font-size: 0.6rem; text-transform: uppercase; display: block; margin-bottom: 3px; letter-spacing: 0.5px; }
+        @keyframes wordReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(18px) scale(0.95);
+            }
+            20% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            88% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0.85;
+                transform: translateY(-4px) scale(1);
+            }
+        }
 
-.log-item { border-left: 2px solid var(--border); padding-left: 12px; margin-bottom: 16px; position: relative; }
-.chat-bubble { background: var(--surface-light); padding: 10px; border-radius: 10px; margin: 6px 0; font-size: 0.8rem; line-height: 1.4; }
-.reply-box { margin-left: 12px; border-left: 2px solid var(--accent); padding-left: 8px; color: var(--accent); margin-bottom: 4px; font-size: 0.78rem; }
+        @keyframes welcomeBounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
 
-.biz-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; background: var(--surface-light); border-radius: 10px; margin-bottom: 8px; cursor: pointer; border: 1px solid var(--border); transition: 0.3s; }
-.biz-row:hover { border-color: var(--primary); transform: translateX(3px); box-shadow: 0 2px 8px rgba(0,0,0,0.03); }
+        @keyframes welcomeFill {
+            0% {
+                transform: scaleX(0);
+            }
+            100% {
+                transform: scaleX(1);
+            }
+        }
 
-.locked-msg { background: rgba(0, 112, 243, 0.02); border: 1px dashed var(--primary); padding: 20px; border-radius: 12px; text-align: center; color: var(--hentech-lightblue); }
-.hidden { display: none !important; }
+        /* Floating Bubble Toast */
+        .transparent-bubble-toast {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-16px);
+            z-index: 100000;
+            max-width: min(92vw, 580px);
+            padding: 16px 24px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 12px 32px rgba(7, 28, 16, 0.18), inset 0 1px 1px rgba(255, 255, 255, 0.7);
+            color: var(--text);
+            font-weight: 600;
+            font-size: 0.94rem;
+            text-align: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
 
-.mgr-tabs { display: flex; gap: 6px; margin-bottom: 16px; overflow-x: auto; padding: 4px; scrollbar-width: none; }
-.mgr-tabs::-webkit-scrollbar { display: none; }
-.tab-btn { background: var(--surface); border: 1px solid var(--border); color: var(--text-dim); padding: 8px 14px; border-radius: 20px; cursor: pointer; white-space: nowrap; font-weight: 500; font-size: 0.75rem; transition: 0.3s; }
-.tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .transparent-bubble-toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            animation: bubbleFloat 2.8s ease-in-out infinite;
+        }
 
-.worker-card { display: flex; align-items: center; justify-content: space-between; background: var(--surface-light); padding: 12px 16px; border-radius: 12px; margin-bottom: 8px; border: 1px solid var(--border); }
-.worker-info b { color: var(--hentech-lightblue); font-size: 0.85rem; }
-.worker-info small { display: block; color: var(--text-dim); margin-top: 1px; font-size: 0.72rem; }
+        @keyframes bubbleFloat {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0px);
+            }
+            50% {
+                transform: translateX(-50%) translateY(-6px);
+            }
+        }
 
-.badge-status { font-weight: bold; font-size: 0.9rem; padding: 1px 6px; border-radius: 4px; }
-.status-tick { color: var(--accent); }
-.status-cross { color: var(--danger); }
+        /* Navbar */
+        .navbar {
+            background: var(--dark);
+            color: white;
+            padding: 13px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 3px solid var(--primary-light);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.22);
+        }
 
-.directory-box { background: rgba(0, 0, 0, 0.01); border: 1px solid var(--border); padding: 14px; border-radius: 12px; margin-top: 16px; }
-.directory-item { padding: 8px 12px; background: var(--surface-light); border-radius: 8px; margin-bottom: 6px; font-size: 0.78rem; border: 1px solid var(--border); }
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
 
-.showcase-section-title {
-color: var(--hentech-lightblue);
-text-transform: uppercase;
-letter-spacing: 2px;
-font-weight: 700;
-margin-top: 48px;
-margin-bottom: 24px;
-text-align: center;
-font-size: 1.5rem;
-text-shadow: 0 1px 4px rgba(0,0,0,0.05);
-}
-.showcase-grid {
-display: grid;
-grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-gap: 24px;
-margin-bottom: 40px;
-}
-.showcase-card {
-background: var(--surface);
-border: 1px solid var(--border);
-border-radius: 14px;
-overflow: hidden;
-box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-}
-.showcase-card:hover {
-transform: translateY(-4px);
-border-color: var(--secondary);
-box-shadow: 0 8px 20px rgba(14, 165, 233, 0.1);
-}
-.showcase-img {
-width: 100%;
-height: 200px;
-object-fit: cover;
-border-bottom: 1px solid var(--border);
-}
-.showcase-details {
-padding: 16px;
-}
-.showcase-name {
-font-size: 1.15rem;
-color: var(--text-main);
-font-weight: 700;
-margin: 0 0 4px 0;
-}
-.showcase-tag {
-display: inline-block;
-font-size: 0.65rem;
-font-weight: 700;
-padding: 2px 6px;
-border-radius: 4px;
-margin-bottom: 10px;
-text-transform: uppercase;
-}
-.tag-poultry { background: rgba(217, 119, 6, 0.1); color: var(--poultry-gold); border: 1px solid rgba(217, 119, 6, 0.2); }
-.tag-bakery { background: rgba(180, 83, 9, 0.1); color: var(--bakery-orange); border: 1px solid rgba(180, 83, 9, 0.2); }
-.tag-agro { background: rgba(16, 185, 129, 0.1); color: var(--accent); border: 1px solid rgba(16, 185, 129, 0.2); }
-.tag-flour { background: rgba(2, 132, 199, 0.1); color: var(--hentech-lightblue); border: 1px solid rgba(2, 132, 199, 0.2); }
-.tag-dairy { background: rgba(15, 23, 42, 0.05); color: var(--text-main); border: 1px solid rgba(15, 23, 42, 0.1); }
-.tag-fuel { background: rgba(239, 68, 68, 0.1); color: var(--danger); border: 1px solid rgba(239, 68, 68, 0.2); }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-user-select: none;
+        }
 
-.order-inline-box {
-background: rgba(0,0,0,0.02);
-padding: 12px;
-border-radius: 8px;
-margin-top: 10px;
-border: 1px solid var(--border);
-}
-.pending-badge {
-background: var(--danger);
-color: white;
-padding: 2px 6px;
-border-radius: 10px;
-font-size: 0.65rem;
-margin-left: 4px;
-}
+        .logo-icon {
+            font-size: 1.6rem;
+            background: linear-gradient(135deg, #22c55e, #126b33);
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(34, 197, 94, 0.35);
+        }
 
-.total-display {
-font-size: 1.2rem;
-font-weight: bold;
-margin: 8px 0;
-color: var(--accent);
-text-align: right;
-}
+        .logo h1 {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+        }
 
-.no-products-msg {
-grid-column: 1 / -1;
-text-align: center;
-padding: 40px;
-background: rgba(0,0,0,0.01);
-border: 1px dashed var(--border);
-border-radius: 12px;
-color: var(--text-dim);
-font-style: italic;
-}
+        .logo h1 span {
+            color: #4ade80;
+        }
 
-footer {
-margin-top: 60px;
-border-top: 1px solid var(--border);
-padding: 20px;
-text-align: center;
-color: var(--text-dim);
-font-size: 0.8rem;
-}
-</style>
+        .logo small {
+            display: block;
+            color: #9ec5ae;
+            font-size: 0.74rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .nav-btn, .cart-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: #e6f4ec;
+            border: 1px solid rgba(74, 222, 128, 0.25);
+            padding: 9px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: 0.2s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary-light);
+            border-color: var(--primary-light);
+            color: white;
+        }
+
+        .cart-btn {
+            background: linear-gradient(135deg, #16a34a, #126b33);
+            border-color: #4ade80;
+            color: white;
+            box-shadow: 0 3px 10px rgba(22, 163, 74, 0.3);
+        }
+
+        .cart-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(7, 28, 16, 0.9) 0%, rgba(18, 107, 51, 0.86) 100%),
+                        url('https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=1400&q=80') center/cover;
+            color: white;
+            padding: 62px 5%;
+            text-align: center;
+            border-bottom: 4px solid var(--primary-light);
+        }
+
+        .hero-content {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .hero h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #d1fae5;
+            font-size: 1.05rem;
+            margin-bottom: 24px;
+        }
+
+        .search-bar {
+            max-width: 780px;
+            margin: 0 auto;
+            display: flex;
+            gap: 6px;
+            background: white;
+            padding: 6px;
+            border-radius: 10px;
+            box-shadow: var(--shadow-md);
+            flex-wrap: wrap;
+        }
+
+        .search-bar input {
+            flex: 1.4;
+            min-width: 180px;
+            padding: 11px 14px;
+            border-radius: 6px;
+            border: none;
+            font-size: 0.96rem;
+            outline: none;
+            color: var(--text);
+        }
+
+        .location-search-box {
+            flex: 1;
+            min-width: 170px;
+            display: flex;
+            align-items: center;
+            border-left: 1px solid var(--border);
+            padding-left: 8px;
+        }
+
+        .location-search-box input {
+            width: 100%;
+            padding: 11px 10px;
+            border: none;
+            font-size: 0.94rem;
+            outline: none;
+            color: var(--text);
+            background: transparent;
+        }
+
+        .search-bar button {
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            border: none;
+            padding: 11px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .search-bar button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Nearest Location Helper Bar */
+        .nearest-banner {
+            background: white;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--primary-light);
+            border-radius: 10px;
+            padding: 14px 18px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nearest-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .nearest-controls select, .nearest-controls input {
+            width: auto;
+            min-width: 165px;
+            padding: 8px 11px;
+            font-size: 0.88rem;
+            border-radius: 6px;
+        }
+
+        .clear-loc-btn {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #86efac;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .clear-loc-btn:hover {
+            background: #dcfce7;
+        }
+
+        .proximity-tag {
+            display: inline-block;
+            font-size: 0.74rem;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            background: #e0f2fe;
+            color: #075985;
+            border: 1px solid #7dd3fc;
+        }
+
+        .proximity-tag.exact-match {
+            background: #dcfce7;
+            color: var(--primary-dark);
+            border-color: #4ade80;
+        }
+
+        /* Container & Filters */
+        .container {
+            max-width: 1240px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 0 20px;
+            flex: 1;
+        }
+
+        .filter-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: white;
+            padding: 14px 18px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .category-tabs {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 9px 18px;
+            border: 1px solid var(--border);
+            background: var(--bg);
+            color: var(--text);
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            transition: 0.2s;
+        }
+
+        .tab:hover {
+            border-color: var(--primary-light);
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+        }
+
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .status-badge {
+            font-size: 0.84rem;
+            padding: 6px 14px;
+            border-radius: 20px;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #86efac;
+            font-weight: 600;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            flex-direction: column;
+            transition: all 0.22s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: #4ade80;
+        }
+
+        .product-img {
+            height: 185px;
+            width: 100%;
+            object-fit: cover;
+            background: #dcfce7;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .product-body {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 9px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+
+        .badge.CROPS { 
+            background: #dcfce7; 
+            color: var(--primary-dark); 
+            border: 1px solid #86efac;
+        }
+
+        .badge.LIVESTOCK { 
+            background: #fef9c3; 
+            color: #854d0e; 
+            border: 1px solid #fde047;
+        }
+
+        .product-title {
+            font-size: 1.08rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .product-meta {
+            font-size: 0.84rem;
+            color: var(--muted);
+            margin-bottom: 12px;
+        }
+
+        .farmer-phone-box {
+            background: var(--primary-soft);
+            border: 1px solid #b7e4c7;
+            color: var(--primary-dark);
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            margin-top: auto;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .farmer-phone-box a {
+            color: var(--primary);
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+        .farmer-phone-box a:hover {
+            text-decoration: underline;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 10px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #16a34a, #126b33);
+            color: white;
+            border: none;
+            padding: 10px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.88rem;
+            flex: 1;
+            transition: 0.2s;
+        }
+
+        .btn-primary:hover { 
+            background: linear-gradient(135deg, #126b33, #093c1c);
+        }
+
+        .btn-wa-direct {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #34d399;
+            padding: 9px 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .btn-wa-direct:hover { 
+            background: #10b981; 
+            color: white; 
+        }
+
+        /* Live Comments & Farmer Replies */
+        .comments-section {
+            margin-top: 6px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--border);
+        }
+
+        .comments-header {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .comment-list {
+            max-height: 150px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .comment-item {
+            background: #f8fbf9;
+            border: 1px solid #dcebe2;
+            border-radius: 6px;
+            padding: 7px 9px;
+            font-size: 0.78rem;
+        }
+
+        .comment-author {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .comment-text {
+            color: var(--text);
+            margin: 2px 0 4px;
+        }
+
+        .farmer-reply-box {
+            margin-top: 5px;
+            padding: 6px 8px;
+            background: var(--primary-soft);
+            border-left: 3px solid var(--primary-light);
+            border-radius: 4px;
+            font-size: 0.76rem;
+            color: var(--primary-dark);
+        }
+
+        .reply-form {
+            display: flex;
+            gap: 4px;
+            margin-top: 5px;
+        }
+
+        .reply-form input {
+            flex: 1;
+            padding: 5px 7px;
+            font-size: 0.75rem;
+            border-radius: 4px;
+        }
+
+        .reply-form button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 5px 8px;
+            font-size: 0.74rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .comment-form {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .comment-form-row {
+            display: flex;
+            gap: 5px;
+        }
+
+        .comment-form input {
+            padding: 6px 8px;
+            font-size: 0.78rem;
+            border-radius: 5px;
+        }
+
+        .comment-form button {
+            background: var(--dark);
+            color: #dcfce7;
+            border: none;
+            border-radius: 5px;
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .comment-form button:hover {
+            background: var(--primary);
+        }
+
+        /* Farming Learning Hub Section */
+        .learn-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: white;
+            padding: 18px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            margin-bottom: 20px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .learn-header h2 {
+            color: var(--primary-dark);
+        }
+
+        .learn-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .learn-card {
+            background: white;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.22s ease;
+        }
+
+        .learn-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+            border-color: #4ade80;
+        }
+
+        .learn-thumb {
+            height: 170px;
+            width: 100%;
+            object-fit: cover;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .learn-body {
+            padding: 16px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .learn-topic {
+            display: inline-block;
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #86efac;
+            padding: 3px 9px;
+            border-radius: 4px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            width: fit-content;
+        }
+
+        .learn-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .learn-desc {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 14px;
+            flex: 1;
+        }
+
+        .yt-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #dc2626;
+            color: white;
+            text-decoration: none;
+            padding: 10px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            transition: 0.2s;
+        }
+
+        .yt-link-btn:hover {
+            background: #b91c1c;
+        }
+
+        /* Admin Panel */
+        .hidden { display: none !important; }
+
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 12px;
+            background: white;
+            padding: 18px 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .admin-header h2 {
+            color: var(--primary-dark);
+        }
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 18px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--dark);
+        }
+
+        .stat-card.pending { border-left-color: var(--accent); }
+        .stat-card.approved { border-left-color: var(--primary-light); }
+
+        .stat-card h3 { font-size: 1.8rem; }
+
+        .table-wrapper {
+            overflow-x: auto;
+            background: white;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .admin-table th, .admin-table td {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.88rem;
+        }
+
+        .admin-table th {
+            background: var(--dark);
+            color: #dcfce7;
+        }
+
+        .status-pill {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.74rem;
+        }
+
+        .status-PENDING { background: #fef9c3; color: #854d0e; }
+        .status-APPROVED { background: #dcfce7; color: var(--primary-dark); }
+        .status-REJECTED { background: #fee2e2; color: #991b1b; }
+
+        .action-btn {
+            padding: 5px 8px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-right: 3px;
+        }
+
+        .btn-approve { background: #16a34a; color: white; }
+        .btn-reject { background: #f59e0b; color: white; }
+        .btn-delete { background: #dc2626; color: white; }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 250;
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background: rgba(7, 28, 16, 0.75);
+            backdrop-filter: blur(4px);
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal.open {
+            display: block;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 580px;
+            margin: 40px auto;
+            padding: 24px;
+            border-radius: 12px;
+            border-top: 4px solid var(--primary-light);
+            box-shadow: var(--shadow-lg);
+            position: relative;
+        }
+
+        .modal-content h2 {
+            color: var(--primary-dark);
+        }
+
+        .close {
+            position: absolute;
+            right: 18px; top: 15px;
+            font-size: 1.6rem;
+            color: var(--muted);
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close:hover {
+            color: #dc2626;
+        }
+
+        .modal-sub {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-bottom: 16px;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 150px;
+            margin-bottom: 12px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--text);
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 0.92rem;
+            background: #fafcfb;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+        }
+
+        .full-width { width: 100%; margin-top: 10px; padding: 12px; }
+
+        /* Cart & Direct Farmer Contact */
+        .cart-items {
+            margin: 14px 0;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
+        .cart-call-link {
+            background: var(--primary-soft);
+            color: var(--primary-dark);
+            border: 1px solid #86efac;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .cart-call-link:hover {
+            background: #dcfce7;
+        }
+
+        .cart-wa-btn {
+            background: var(--whatsapp);
+            color: white;
+            border: none;
+            padding: 5px 9px;
+            border-radius: 5px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .cart-summary {
+            text-align: right;
+            padding: 12px 0;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+
+        .checkout-prompt {
+            background: var(--primary-soft);
+            border: 1px solid #86efac;
+            color: var(--primary-dark);
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .checkout-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-whatsapp {
+            flex: 1;
+            background: var(--whatsapp);
+            color: white;
+            border: none;
+            padding: 12px 14px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-whatsapp:hover {
+            filter: brightness(0.96);
+        }
+
+        .btn-secondary {
+            background: var(--dark);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 20px;
+            margin-top: 50px;
+            background: var(--dark);
+            color: #a3cbb5;
+            font-size: 0.88rem;
+            border-top: 3px solid var(--primary-light);
+        }
+
+        footer strong { color: #4ade80; }
+
+        @media (max-width: 640px) {
+            .welcome-heading { font-size: 1.45rem; }
+            .hero h2 { font-size: 1.65rem; }
+            .search-bar { flex-direction: column; }
+            .location-search-box { border-left: none; border-top: 1px solid var(--border); padding-left: 0; padding-top: 4px; }
+            .search-bar button { padding: 11px; }
+        }
+    </style>
 </head>
 <body>
 
-<div class="menu-trigger" onclick="openEcosystemNav()">
-<span></span>
-<span></span>
-<span></span>
-</div>
-
-<div class="nav-backdrop" id="navBackdrop" onclick="closeEcosystemNav()"></div>
-<div class="nav-overlay" id="ecosystemNav">
-<button class="close-nav" onclick="closeEcosystemNav()"><i class="fa-solid fa-xmark"></i> Close Menu</button>
-
-<div class="nav-section-title">Search Ecosystem</div>
-<div class="search-box-wrapper">
-<i class="fa-solid fa-magnifying-glass"></i>
-<input type="text" id="bizSearchInput" placeholder="Search business matrices..." oninput="filterEcosystemNavLinks()">
-</div>
-
-<div class="nav-section-title">Ecosystem Operations</div>
-<div id="navLinksContainer">
-<div class="nav-link-item" data-biz="all" onclick="filterPublicShowcase('all')">
-<i class="fa-solid fa-globe" style="color: var(--accent);"></i>
-<span>View All Channels</span>
-</div>
-<div class="nav-link-item" data-biz="Bakery" onclick="filterPublicShowcase('Bakery')">
-<i class="fa-solid fa-bread-slice" style="color: var(--bakery-orange);"></i>
-<span>Sweet Delights Bakery</span>
-</div>
-<div class="nav-link-item" data-biz="Hen Business" onclick="filterPublicShowcase('Hen Business')">
-<i class="fa-solid fa-egg" style="color: var(--poultry-gold);"></i>
-<span>Hen Business Hubs</span>
-</div>
-<div class="nav-link-item" data-biz="Agricultural Products" onclick="filterPublicShowcase('Agricultural Products')">
-<i class="fa-solid fa-seedling" style="color: var(--accent);"></i>
-<span>Agricultural Products</span>
-</div>
-<div class="nav-link-item" data-biz="Flour Production Company" onclick="filterPublicShowcase('Flour Production Company')">
-<i class="fa-solid fa-wheat-awn" style="color: var(--text-dim);"></i>
-<span>Flour Production Co.</span>
-</div>
-<div class="nav-link-item" data-biz="Dairy Farm Products" onclick="filterPublicShowcase('Dairy Farm Products')">
-<i class="fa-solid fa-cow" style="color: var(--secondary);"></i>
-<span>Dairy Farm Products</span>
-</div>
-<div class="nav-link-item" data-biz="Fuel Stations" onclick="filterPublicShowcase('Fuel Stations')">
-<i class="fa-solid fa-gas-pump" style="color: var(--danger);"></i>
-<span>Fuel Stations</span>
-</div>
-</div>
-
-<div class="nav-link-item portal-btn-item" onclick="handlePortalMenuAction()">
-<i class="fa-solid fa-terminal"></i>
-<span id="portalMenuText">Open Command Portal</span>
-</div>
-</div>
-
-<div class="container">
-<div id="public-showcase">
-<div class="hentech-showcase-header">
-<h1 class="hentech-title">HENTECH COMPANY</h1>
-<p class="hentech-motto">"What the brain can see can happen"</p>
-<p class="hentech-intro">
-Welcome to the HENTECH Enterprise Ecosystem. We provide next-generation, decentralized management engines
-and multi-business tracking architectures. Our systems seamlessly integrate industrial site mechanics, full-spectrum performance diagnostics,
-and specialized marketing logistics into a centralized, modern management space.
-</p>
-<button class="btn-primary" style="max-width: 250px;" onclick="togglePortalView()">Open Command Portal</button>
-
-<div class="social-matrix-card">
-<h2>HENTECH_KENYA Socials</h2>
-<span class="handle">@HENTECH_KENYA</span>
-<div class="social-grid">
-<a href="#" class="social-btn facebook" target="_blank"><i class="fa-brands fa-facebook-f"></i>Facebook</a>
-<a href="#" class="social-btn x-twitter" target="_blank"><i class="fa-brands fa-x-twitter"></i>Twitter</a>
-<a href="#" class="social-btn instagram" target="_blank"><i class="fa-brands fa-instagram"></i>Instagram</a>
-<a href="#" class="social-btn linkedin" target="_blank"><i class="fa-brands fa-linkedin-in"></i>LinkedIn</a>
-<a href="#" class="social-btn youtube" target="_blank"><i class="fa-brands fa-youtube"></i>YouTube</a>
-<a href="#" class="social-btn tiktok" target="_blank"><i class="fa-brands fa-tiktok"></i>TikTok</a>
-<a href="#" class="social-btn whatsapp" target="_blank"><i class="fa-brands fa-whatsapp"></i>WhatsApp</a>
-<a href="#" class="social-btn github" target="_blank"><i class="fa-brands fa-github"></i>GitHub</a>
-</div>
-</div>
-</div>
-
-<div id="dynamicShowcaseAreas"></div>
-</div>
-
-<div id="portal-holder" class="hidden">
-<div id="auth-screen" class="card">
-<h2 style="text-align:center; color: var(--hentech-lightblue); letter-spacing: 3px; font-weight: 800; margin-top: 0; text-transform: uppercase;">HENTECH CONTROL</h2>
-<div class="auth-toggle">
-<button id="t-login" class="active" onclick="setMode('login')">Login</button>
-<button id="t-new" onclick="setMode('new')">Register</button>
-</div>
-
-<input type="text" id="email" placeholder="Email Address / Enterprise ID" oninput="handleEmailInputEvents()">
-
-<select id="role" onchange="toggleRoleUI()">
-<option value="manager">Manager Access</option>
-<option value="worker">Operator Access</option>
-<option value="marketing">Marketing Operator Access</option>
-</select>
-
-<div id="m-pass"><input type="password" id="pass" placeholder="Security Password"></div>
-
-<div id="w-setup" class="hidden">
-<select id="sel-m" onchange="loadSubList()"><option value="">Select Entity</option></select>
-<select id="sel-s" onchange="autoFillWorkerName()"><option value="">Select Site Location</option></select>
-<input type="text" id="w-name" placeholder="Worker Full Name">
-<input type="text" id="w-contact" placeholder="Worker Phone Number / Contact">
-</div>
-
-<div id="mkt-setup" class="hidden">
-<input type="text" id="mkt-name" placeholder="Marketing Operator Name" oninput="autoFillMarketingDetails()">
-<input type="password" id="mkt-pass" placeholder="Marketing Account Password">
-<button id="btn-mkt-reset" class="btn-danger btn-sm" style="width: 100%; margin-top: 10px;" onclick="triggerMarketingPasswordReset()">Reset Password</button>
-</div>
-
-<button class="btn-primary" style="margin-top:10px;" onclick="handleAuth()">Access Dashboard</button>
-</div>
-
-<div id="dashboard" class="hidden">
-<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
-<div id="user-tag" style="font-size:0.75rem; color:var(--text-dim); font-weight: 600;"></div>
-<button class="btn-ghost btn-sm" onclick="logout()">Logout</button>
-</div>
-
-<div id="mgr-ui" class="hidden">
-<div class="mgr-tabs">
-<button class="tab-btn active" id="tab-entities" onclick="switchMgrTab('entities')">Entities</button>
-<button class="tab-btn" id="tab-insights" onclick="switchMgrTab('insights')">Insights</button>
-<button class="tab-btn" id="tab-workers" onclick="switchMgrTab('workers')">Staff Profiles</button>
-<button class="tab-btn" id="tab-approvals" onclick="switchMgrTab('approvals')">Approvals <span id="pending-count" class="hidden"></span></button>
-<button class="tab-btn" id="tab-mkt-leads" onclick="switchMgrTab('mkt-leads')">Marketing Leads <span id="leads-count" class="hidden"></span></button>
-<button class="tab-btn" id="tab-missing" onclick="switchMgrTab('missing')">Missing Logs</button>
-</div>
-
-<div id="mgr-main-page" class="hidden">
-<div class="card">
-<h3 style="margin-top: 0;">Incorporate Entity</h3>
-<div style="display:grid; grid-template-columns: 1fr 1fr auto; gap:10px; align-items: center; margin-bottom: 5px;">
-<input type="text" id="new-m-name" placeholder="Entity Name" style="margin:0;">
-<select id="new-m-category" style="margin:0;">
-<option value="">Select Business Category</option>
-<option value="Hen Business">Hen Business</option>
-<option value="Bakery">Bakery</option>
-<option value="Agricultural Products">Agricultural Products</option>
-<option value="Flour Production Company">Flour Production Company</option>
-<option value="Dairy Farm Products">Dairy Farm Products</option>
-<option value="Fuel Stations">Fuel Stations</option>
-</select>
-<button class="btn-primary btn-sm" onclick="addM()" style="height: 100%;">Register</button>
-</div>
-</div>
-<div id="m-list"></div>
-</div>
-
-<div id="mgr-approvals-page" class="hidden">
-<h3>Awaiting Access</h3>
-<div id="approval-list"></div>
-</div>
-
-<div id="mgr-mkt-leads-page" class="hidden">
-<h3>Customer Marketing Portal Tracking Feed</h3>
-<div id="mgr-leads-list"></div>
-</div>
-
-<div id="mgr-missing-page" class="hidden">
-<h3 style="color: var(--danger)">Overdue Reports</h3>
-<div id="missing-list"></div>
-</div>
-
-<div id="mgr-insights-page" class="hidden">
-<h3>Financial Insights</h3>
-<div id="insights-list"></div>
-</div>
-
-<div id="mgr-workers-page" class="hidden">
-<h3>Registered Staff & Operational Desks</h3>
-<div id="staff-list"></div>
-</div>
-
-<div id="mgr-sub-page" class="hidden">
-<div class="nav-header" onclick="switchMgrTab('entities')">← Return to Entities</div>
-<div class="card">
-<div style="display:flex; gap:10px; align-items:center; margin-bottom:12px;">
-<h3 id="current-m-title" style="margin:0;"></h3>
-<button class="btn-ghost btn-sm" onclick="editMName()">Rename</button>
-</div>
-<h4>Add Location</h4>
-<div style="display:grid; grid-template-columns: 1fr 1fr 1fr auto; gap:10px; align-items: center;">
-<select id="new-s-type" style="margin:0;" onchange="handleLocationTypeChange('mgr')">
-<option value="kenya">Kenya Structure</option>
-<option value="intl">International</option>
-</select>
-
-<div id="mgr-geo-kenya-inputs" style="display:contents;">
-<select id="new-s-county" style="margin:0;" onchange="handleCountyChange('mgr')"></select>
-<select id="new-s-subcounty" style="margin:0;"><option value="">Select Sub-County</option></select>
-</div>
-
-<div id="mgr-geo-intl-inputs" class="hidden" style="display:contents;">
-<input type="text" id="new-s-country" placeholder="Country Name" style="margin:0;">
-<input type="text" id="new-s-city" placeholder="City/Region" style="margin:0;">
-</div>
-
-<button class="btn-primary btn-sm" onclick="addS()" style="height:100%;">Add Site</button>
-</div>
-</div>
-<div id="s-list"></div>
-</div>
-</div>
-
-<div id="w-ui" class="hidden">
-<div class="card">
-<h3 id="w-loc-title" style="color:var(--secondary); margin-top: 0;"></h3>
-<div id="w-inbox"></div>
-<div id="w-form">
-<hr style="border:0; border-top:1px solid var(--border); margin:15px 0;">
-<div class="stat-grid">
-<div><label class="stat-label">Gain (KSh)</label><input type="number" id="g-in" placeholder="0"></div>
-<div><label class="stat-label">Spent (KSh)</label><input type="number" id="s-in" placeholder="0"></div>
-</div>
-<textarea id="note-in" placeholder="Describe today's activities..."></textarea>
-<button class="btn-primary" onclick="sendReport()">Submit Daily Report</button>
-</div>
-<div id="w-locked" class="hidden"><div class="locked-msg"><h3>REPORT FILED</h3><p id="lock-msg"></p></div></div>
-<h4 style="margin-top:20px; color:var(--text-dim)">Reporting History</h4>
-<div id="w-history"></div>
-</div>
-</div>
-
-<div id="mkt-ui" class="hidden">
-<div class="card">
-<h3 style="color:var(--secondary); margin-top: 0;">Marketing Solution Desk</h3>
-<p style="color:var(--text-dim); font-size:0.75rem;">Review inbound commercial user product requests and dispatch communications below.</p>
-
-<h4 style="margin-top:15px;">Inbound Ad Requests</h4>
-<div id="mkt-leads-inbox"></div>
-
-<div class="directory-box">
-<h4 style="color:var(--secondary); margin-top:0;">HENTECH Site & Operator Directory</h4>
-<p style="color:var(--text-dim); font-size:0.75rem; margin-bottom:10px;">Cross-reference inbound client delivery targets with verified processing hub coordinates below.</p>
-<div id="mkt-directory-list"></div>
-</div>
-</div>
-</div>
-</div>
-</div>
-</div>
-
-<footer>
-<p>© 2026 HENTECH Enterprise Ecosystem & Sweet Delights Bakery Kenya. All Rights Reserved.</p>
-</footer>
-
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
-import {
-getFirestore, doc, setDoc, getDoc, onSnapshot, updateDoc, arrayUnion
-} from "https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore.js";
-
-// REPLACE CONFIGURATION DETAILS HERE FROM FIREBASE CONSOLE SETUP
-const firebaseConfig = {
-apiKey: "YOUR_API_KEY_HERE",
-authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-projectId: "YOUR_PROJECT_ID",
-storageBucket: "YOUR_PROJECT_ID.appspot.com",
-messagingSenderId: "YOUR_SENDER_ID",
-appId: "YOUR_APP_ID"
-};
-
-const app = initializeApp(firebaseConfig);
-const firestore = getFirestore(app);
-
-// Structural System State Nodes
-let globalEcosystemData = {};
-let activeSessionNode = JSON.parse(localStorage.getItem('biz_session')) || null;
-let authInterfaceMode = 'login';
-let focusedEntityIndex = null;
-let activePublicFilter = 'all';
-
-// Core Master Hardcoded Product catalog mapped explicitly to business categories
-const MASTER_PRODUCT_CATALOG = [
-{
-category: "Hen Business",
-name: "Improved Kienyeji Day-Olds & Layers",
-tag: "High-Yield Kuroiler & KALRO Stock",
-className: "tag-poultry",
-img: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=600&auto=format&fit=crop&q=80",
-desc: "Optimized for Kenyan climatic resilience. Highly profitable dual-purpose birds equipped with exceptional disease resistance and fast growth metrics.",
-hasPrice: false,
-idKey: "kienyeji"
-},
-{
-category: "Hen Business",
-name: "HENTECH Automated Brooder Hubs",
-tag: "Automation Logistics",
-className: "tag-poultry",
-img: "https://images.unsplash.com/photo-1604848698030-c434ba086c9c?w=600&auto=format&fit=crop&q=80",
-desc: "Fully pre-fabricated operational environments setup for regional farms. Integrates automated temperature regulation grids and specialized feeding channels.",
-hasPrice: false,
-idKey: "brooder"
-},
-{
-category: "Hen Business",
-name: "Prime Commercial Broilers & Eggs",
-tag: "Wholesale Distribution",
-className: "tag-poultry",
-img: "https://images.unsplash.com/photo-1516467508483-a7212febe31a?w=600&auto=format&fit=crop&q=80",
-desc: "Calibrated high-frequency meat and egg production batches handled through localized distribution points to guarantee fresh pipeline tracking.",
-hasPrice: false,
-idKey: "commercial"
-},
-{
-category: "Bakery",
-name: "Golden Soft Mandazi",
-tag: "Kenyan Culinary Classic",
-className: "tag-bakery",
-img: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?q=80&w=500",
-desc: "Perfectly spiced, fluffy, and authentic coastal-style mandazis. Ideal for breakfast supply loops or wholesale evening retail merchant operations.",
-hasPrice: true,
-price: 30,
-unitLabel: "/ pc",
-idKey: "mandazi"
-},
-{
-category: "Bakery",
-name: "Black Forest Celebration Cake",
-tag: "Gourmet Production",
-className: "tag-bakery",
-img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?q=80&w=500",
-desc: "Rich layered chocolate sponges packed dynamically with fresh whipped dairy cream and dark cherries. Optimized scaling for milestones.",
-hasPrice: true,
-price: 2000,
-unitLabel: "/ Kg",
-idKey: "cake",
-hasTextArea: true
-},
-{
-category: "Bakery",
-name: "Layered Soft Chapatis",
-tag: "High-Frequency Retail",
-className: "tag-bakery",
-img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?q=80&w=500",
-desc: "Flaky, specialized multi-layered, highly delicate tender chapatis prepared fresh throughout the daily calendar across pipeline channels.",
-hasPrice: true,
-price: 40,
-unitLabel: "/ pc",
-idKey: "chapati"
-},
-{
-category: "Agricultural Products",
-name: "Certified Organic Fertilizer Compound",
-tag: "Bio-Enriched Inputs",
-className: "tag-agro",
-img: "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?q=80&w=500",
-desc: "High-nitrogen specialized compost blends structured dynamically to boost crop health, soil composition metrics, and total yield architectures.",
-hasPrice: true,
-price: 2500,
-unitLabel: "/ 50KG Bag",
-idKey: "fertilizer"
-},
-{
-category: "Flour Production Company",
-name: "Premium Sifted Maize Meal Flour",
-tag: "Grade 1 Milling",
-className: "tag-flour",
-img: "https://images.unsplash.com/photo-1574316071802-0d684efa7bf5?q=80&w=500",
-desc: "Finely milled fortifying white maize flour prepared under pristine condition criteria. Guaranteed fluffiness and premium culinary output metrics.",
-hasPrice: true,
-price: 180,
-unitLabel: "/ 2KG Bale Unit",
-idKey: "maizeflour"
-},
-{
-category: "Dairy Farm Products",
-name: "Fresh Pasteurized Whole Milk",
-tag: "Pure Farm Fresh Dairy",
-className: "tag-dairy",
-img: "https://images.unsplash.com/photo-1563636619-e9143da7973b?q=80&w=500",
-desc: "Rich cream daily milk lines cooled immediately upon milking loops. Free from additive chemicals, maintaining elite butterfat contents.",
-hasPrice: true,
-price: 70,
-unitLabel: "/ Litre",
-idKey: "freshmilk"
-},
-{
-category: "Fuel Stations",
-name: "High-Octane Premium Unleaded Petrol",
-tag: "Clean Engine Logistics",
-className: "tag-fuel",
-img: "https://images.unsplash.com/photo-1527018601619-a508a2be00cd?q=80&w=500",
-desc: "Advanced formulation fuel pipelines calibrated perfectly for high thermal output and total combustion efficiency loops.",
-hasPrice: true,
-price: 195,
-unitLabel: "/ Litre",
-idKey: "unleadedfuel"
-}
- ];
-
-const geographicalRegistry = {
-"Mombasa": ["Changamwe", "Jomvu", "Kisauni", "Nyali", "Likoni", "Mvita"],
-"Kwale": ["Msambweni", "Lungalunga", "Kwaledem", "Matuga", "Kinango"],
-"Kilifi": ["Kilifi North", "Kilifi South", "Kaloleni", "Rabai", "Ganze", "Malindi", "Magarini"],
-"Tana River": ["Tana Delta", "Tana River", "Bura"],
-"Lamu": ["Lamu East", "Lamu West"],
-"Taita/Taveta": ["Taveta", "Wundanyi", "Mwatate", "Voi"],
-"Garissa": ["Garissa Township", "Balambala", "Lagdera", "Dadaab", "Fafi", "Ijara"],
-"Wajir": ["Wajir North", "Wajir East", "Wajir South", "Wajir West", "Eldas", "Tarbaj"],
-"Mandera": ["Mandera West", "Mandera Banissa", "Mandera South", "Mandera East", "Lafey", "Kutulo"],
-"Marsabit": ["Moyale", "Saku", "Laisamis", "North Horr"],
-"Isiolo": ["Isiolo", "Garbatulla", "Merti"],
-"Meru": ["Igembe South", "Igembe Central", "Igembe North", "Tigania West", "Tigania East", "North Imenti", "Buuri", "Central Imenti", "South Imenti"],
-"Tharaka-Nithi": ["Nithi", "Tharaka Central", "Tharaka North"],
-"Embu": ["Manyatta", "Runyenjes", "Mbeere South", "Mbeere North"],
-"Kitui": ["Kitui West", "Kitui Central", "Kitui Rural", "Kitui South", "Kitui East", "Mwingi North", "Mwingi West", "Mwingi Central"],
-"Machakos": ["Masinga", "Yatta", "Kangundo", "Matungulu", "Kathiani", "Mavoko", "Machakos Town", "Mwala"],
-"Makueni": ["Mbooni", "Kilome", "Kaiti", "Makueni", "Kibwezi West", "Kibwezi East"],
-"Nyandarua": ["Kinangop", "Kipipiri", "Ol Kalou", "Ol Joro Orok", "Ndaragwa"],
-"Nyeri": ["Tetu", "Kieni", "Nyeri Town", "Othaya", "Mukurweini", "Mathira"],
-"Kirinyaga": ["Mwea West", "Mwea East", "Kirinyaga Central", "Kirinyaga East", "Kirinyaga West"],
-"Murang'a": ["Kangema", "Mathioya", "Kiharu", "Kigumo", "Maragua", "Kandara", "Gatanga"],
-"Kiambu": ["Gatundu South", "Gatundu North", "Juja", "Thika Town", "Ruiru", "Githunguri", "Kiambu", "Kiambaa", "Kabete", "Kikuyu", "Limuru", "Lari"],
-"Turkana": ["Turkana North", "Turkana West", "Turkana Central", "Loima", "Turkana South", "Turkana East"],
-"West Pokot": ["Kapenguria", "Sigor", "Pokot South", "Pokot Central"],
-"Samburu": ["Samburu North", "Samburu Central", "Samburu East"],
-"Trans Nzoia": ["Kwanza", "Endebess", "Saboti", "Kiminini", "Cherangany"],
-"Uasin Gishu": ["Soy", "Turbo", "Moiben", "Ainabkoi", "Kapseret", "Kesses"],
-"Elgeyo/Marakwet": ["Marakwet East", "Marakwet West", "Keiyo North", "Keiyo South"],
-"Nandi": ["Tinderet", "Aldai", "Nandi Hills", "Chesumei", "Emgwen", "Mosop"],
-"Baringo": ["Tiaty", "Baringo North", "Baringo Central", "Baringo South", "Mogotio", "Eldama Ravine"],
-"Laikipia": ["Laikipia West", "Laikipia East", "Laikipia North"],
-"Nakuru": ["Molo", "Njoro", "Naivasha", "Gilgil", "Kuresoi South", "Kuresoi North", "Subukia", "Rongai", "Bahati", "Nakuru Town West", "Nakuru Town East"],
-"Narok": ["Narok North", "Narok South", "Narok West", "Narok East", "Kilgoris", "Emurua Dikirr"],
-"Kajiado": ["Kajiado Central", "Kajiado North", "Kajiado West", "Kajiado South", "Kajiado East"],
-"Kericho": ["Belgut", "Lainamun", "Sigowet/Soin", "Kipkelion West", "Kipkelion East", "Bureti"],
-"Bomet": ["Bomet Central", "Bomet East", "Chepalungu", "Sotik", "Konoin"],
-"Kakamega": ["Lugari", "Likuyani", "Malava", "Lurambi", "Navakholo", "Mumias West", "Mumias East", "Matungu", "Butere", "Khwisero", "Shinyalu", "Ikolomani"],
-"Vihiga": ["Vihiga", "Sabatia", "Hamisi", "Luanda", "Emuhaya"],
-"Bungoma": ["Mt. Elgon", "Sirisia", "Kabuchai", "Bumula", "Kanduyi", "Webuye West", "Webuye East", "Kimilili", "Tongaren"],
-"Busia": ["Teso North", "Teso South", "Nambale", "Matayos", "Butula", "Funyula", "Budalangi"],
-"Siaya": ["Ugenya", "Ugunja", "Alego Usonga", "Gem", "Bondo", "Rarieda"],
-"Kisumu": ["Kisumu West", "Kisumu Central", "Kisumu East", "Seme", "Nyando", "Muhoroni", "Nyakach"],
-"Homa Bay": ["Kasipul", "Kabondo Kasipul", "Karachuonyo", "Rangwe", "Homa Bay Town", "Ndhiwa", "Mbita", "Suba"],
-"Migori": ["Rongo", "Awendo", "Suna East", "Suna West", "Uriri", "Nyatike", "Kuriria West", "Kuriria East"],
-"Kisii": ["Bonchari", "South Mugirango", "Bomachoge Borabu", "Bobasi", "Bomachoge Chache", "Nyaribari Chache", "Nyaribari Masaba", "Kitutu Chache North", "Kitutu Chache South"],
-"Nyamira": ["Kitutu Masaba", "West Mugirango", "North Mugirango", "Borabu"],
-"Nairobi": ["Westlands", "Dagoretti North", "Dagoretti South", "Lang'ata", "Kibra", "Roysambu", "Kasarani", "Ruaraka", "Embakasi South", "Embakasi North", "Embakasi Central", "Embakasi East", "Embakasi West", "Makadara", "Kamukunji", "Starehe", "Mathare"]
-};
-
-const getSystemDateString = () => new Date().toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
-
-// Initialize Real-Time Sync Streams from Firebase Firestore
-function listenToEcosystemStream() {
-const ecosystemDocumentRef = doc(firestore, "HENTECH_ECOSYSTEM", "MASTER_DATA");
-onSnapshot(ecosystemDocumentRef, (documentSnapshot) => {
-if (documentSnapshot.exists()) {
-globalEcosystemData = documentSnapshot.data();
-} else {
-globalEcosystemData = {
-HENTECH: { password: "41542621", businesses: [] },
-HENTECH_MARKETING_LEADS: [],
-HENTECH_MARKETING_MANAGE: []
-};
-saveSystemEcosystemData();
-}
-synchronizeUIRendering();
-renderDynamicPublicShowcases();
-});
-}
-
-async function saveSystemEcosystemData() {
-const ecosystemDocumentRef = doc(firestore, "HENTECH_ECOSYSTEM", "MASTER_DATA");
-await setDoc(ecosystemDocumentRef, globalEcosystemData);
-}
-
-// New Navigation Overlay Interactions
-window.openEcosystemNav = function() {
-document.getElementById('ecosystemNav').classList.add('open');
-document.getElementById('navBackdrop').classList.add('open');
-
-// Update overlay button depending on visual state context
-const portalHolderView = document.getElementById('portal-holder');
-document.getElementById('portalMenuText').textContent = portalHolderView.classList.contains('hidden') ? "Open Command Portal" : "Return to Public Shop";
-};
-
-window.closeEcosystemNav = function() {
-document.getElementById('ecosystemNav').classList.remove('open');
-document.getElementById('navBackdrop').classList.remove('open');
-};
-
-window.filterEcosystemNavLinks = function() {
-const query = document.getElementById('bizSearchInput').value.toLowerCase().trim();
-const items = document.querySelectorAll('#navLinksContainer .nav-link-item');
-
-items.forEach(item => {
-const labelText = item.querySelector('span').textContent.toLowerCase();
-if (labelText.includes(query)) {
-item.classList.remove('hidden');
-} else {
-item.classList.add('hidden');
-}
-});
-};
-
-window.filterPublicShowcase = function(category) {
-activePublicFilter = category;
-
-// Ensure portal layer hidden when browsing commodities
-document.getElementById('portal-holder').classList.add('hidden');
-document.getElementById('public-showcase').classList.remove('hidden');
-
-renderDynamicPublicShowcases();
-closeEcosystemNav();
-
-// Scroll smoothly to item sections
-window.scrollTo({ top: 0, behavior: 'smooth' });
-};
-
-window.handlePortalMenuAction = function() {
-closeEcosystemNav();
-togglePortalView();
-};
-
-// Public Showcase Dynamic Render Engine
-function renderDynamicPublicShowcases() {
-const rootContainer = document.getElementById('dynamicShowcaseAreas');
-rootContainer.innerHTML = '';
-
-// Extract registered categories that have verified operational validation profiles
-let allowedCategories = [];
-if (globalEcosystemData.HENTECH && globalEcosystemData.HENTECH.businesses) {
-globalEcosystemData.HENTECH.businesses.forEach(biz => {
-// Shortlist condition: Must have at least 1 site with a verified operator configuration
-const hasValidOperators = biz.sites && biz.sites.some(site => site.worker);
-if (hasValidOperators && !allowedCategories.includes(biz.category)) {
-allowedCategories.push(biz.category);
-}
-});
-}
-
-// Group master hardcoded catalog fields by category nodes
-const uniqueCategoriesInCatalog = [...new Set(MASTER_PRODUCT_CATALOG.map(p => p.category))];
-
-let visibleSectionsCount = 0;
-
-uniqueCategoriesInCatalog.forEach(catName => {
-// Apply overlay filter choices
-if (activePublicFilter !== 'all' && activePublicFilter !== catName) return;
-
-// Check authorization constraint parameters compiled above
-if (!allowedCategories.includes(catName)) return;
-
-const matchingProducts = MASTER_PRODUCT_CATALOG.filter(p => p.category === catName);
-if (matchingProducts.length === 0) return;
-
-visibleSectionsCount++;
-
-let sectionHTML = &lt;h2 class="showcase-section-title"&gt;${catName} Ecosystem Grid</h2>
-<div class="showcase-grid">`;
-
-matchingProducts.forEach(prod => {
-const priceBlockHTML = prod.hasPrice ? <div style="font-weight: 700; color: var(--bakery-orange); margin-bottom: 8px;"&gt;KSh${prod.price.toLocaleString()} {prod.idKey}', {prod.idKey}">Total: KSh {prod.idKey}" placeholder="Provide specific requirements text configurations..." style="margin: 4px 0; height: 60px;"></textarea>` : '';
-
-const btnLabel = catName === 'Hen Business' ? (prod.idKey === 'brooder' ? 'Request Hub Installation' : 'Order Wholesale Batch') : 'Order Commodity Batch';
-const submitBtnLabel = catName === 'Hen Business' ? 'Place Poultry Order' : 'Submit Order Array';
-const buttonColorStyle = catName === 'Hen Business' ? 'border-color: rgba(217, 119, 6, 0.3); color: var(--poultry-gold);' : 'border-color: rgba(180, 83, 9, 0.4); color: var(--bakery-orange);';
-const gradientBackground = catName === 'Hen Business' ? 'background: linear-gradient(135deg, var(--poultry-gold), #b45309); color:#fff;' : 'background: linear-gradient(135deg, var(--bakery-orange), #92400e);';
-
-sectionHTML += &lt;div class="showcase-card"&gt; &lt;img src="${prod.img}" alt="${prod.name}" class="showcase-img"&gt; &lt;div class="showcase-details"&gt; &lt;span class="showcase-tag ${prod.className}">${prod.tag}&lt;/span&gt; &lt;div class="showcase-name"&gt;${prod.name}</div>
-<p style="color: var(--text-dim); margin: 0 0 12px 0; line-height: 1.4; font-size: 0.78rem;">${prod.desc}&lt;/p&gt; ${priceBlockHTML}
-<button class="btn-ghost btn-sm" style="width: 100%; margin-bottom: 4px; ${buttonColorStyle}" onclick="togglePublicOrderForm('box-${prod.idKey}')">`${btnLabel}</button>
-
-<div class="order-inline-box hidden" id="box-{prod.idKey}" placeholder="Quantity Volume Needed" style="margin: 4px 0;" min="1" value="1" {totalDisplayHTML}
-<input type="text" id="loc-{prod.idKey}" placeholder="Phone Number / Coordinate" style="margin: 4px 0;">
-{gradientBackground}" onclick="placePublicProductLead('{prod.idKey}', 'loc-{prod.idKey}')">${submitBtnLabel}&lt;/button&gt; &lt;/div&gt; &lt;/div&gt; &lt;/div>;
-});
-
-sectionHTML += </div>;
-rootContainer.innerHTML += sectionHTML;
-});
-
-if (visibleSectionsCount === 0) {
-rootContainer.innerHTML = &lt;div class="no-products-msg"&gt; &lt;h3&gt;No Active Commodities Available&lt;/h3&gt; &lt;p&gt;There are currently no matching businesses shortlisted with active operator units in the tracking console maps.&lt;/p&gt; &lt;/div>;
-}
-}
-
-// Bakery Price Aggregation Calculator
-window.updateInlineBakeryPrice = function(itemKey, unitPrice) {
-const quantity = parseInt(document.getElementById(qty-${itemKey}).value) || 1; const netTotal = quantity * unitPrice; document.getElementById(total-{netTotal.toLocaleString()}`;
-};
-
-// Global Setup and Visibility Toggles
-window.togglePortalView = function() {
-const publicShowcaseView = document.getElementById('public-showcase');
-const portalHolderView = document.getElementById('portal-holder');
-if (portalHolderView.classList.contains('hidden')) {
-publicShowcaseView.classList.add('hidden');
-portalHolderView.classList.remove('hidden');
-if (activeSessionNode) renderActiveDashboard();
-} else {
-portalHolderView.classList.add('hidden');
-publicShowcaseView.classList.remove('hidden');
-}
-};
-
-window.togglePublicOrderForm = function(elementId) {
-document.getElementById(elementId).classList.toggle('hidden');
-};
-
-window.placePublicProductLead = async function(productName, qtyId, locId, contactId) {
-const qtyVal = document.getElementById(qtyId).value;
-const locVal = document.getElementById(locId).value;
-const contactVal = document.getElementById(contactId).value;
-
-if (!qtyVal || !locVal || !contactVal) {
-alert('Please fill out all order parameters before submission.');
-return;
-}
-
-const newLeadItem = {
-id: 'LEAD_' + Date.now(),
-product: productName,
-quantity: qtyVal,
-location: locVal,
-contact: contactVal,
-timestamp: getSystemDateString(),
-replies: []
-};
-
-if (!globalEcosystemData.HENTECH_MARKETING_LEADS) {
-globalEcosystemData.HENTECH_MARKETING_LEADS = [];
-}
-globalEcosystemData.HENTECH_MARKETING_LEADS.push(newLeadItem);
-await saveSystemEcosystemData();
-
-alert(Order Received via Dashboard Systems!\n\nThank you.\nItem: ${productName} (Qty: ${qtyVal}).\nWe will reach out to verify metrics on ${contactVal} shortly.`);
-document.getElementById(qtyId).value = '1';
-document.getElementById(locId).value = '';
-document.getElementById(contactId).value = '';
-document.getElementById(qtyId).parentElement.classList.add('hidden');
-};
-
-// Duplicate logic handler alignment for alternate call names inside layout nodes
-window.submitBatchRequest = window.placePublicProductLead;
-
-window.setMode = function(mode) {
-authInterfaceMode = mode;
-document.getElementById('t-login').classList.toggle('active', mode === 'login');
-document.getElementById('t-new').classList.toggle('active', mode === 'new');
-toggleRoleUI();
-};
-
-window.toggleRoleUI = function() {
-const targetRole = document.getElementById('role').value;
-const passDivNode = document.getElementById('m-pass');
-const workerSetupNode = document.getElementById('w-setup');
-const marketingSetupNode = document.getElementById('mkt-setup');
-
-passDivNode.classList.add('hidden');
-workerSetupNode.classList.add('hidden');
-marketingSetupNode.classList.add('hidden');
-
-if (targetRole === 'manager') {
-passDivNode.classList.remove('hidden');
-} else if (targetRole === 'worker') {
-workerSetupNode.classList.remove('hidden');
-buildEntityDropdownSelectors();
-} else if (targetRole === 'marketing') {
-marketingSetupNode.classList.remove('hidden');
-}
-};
-
-function buildEntityDropdownSelectors() {
-const entitySelectNode = document.getElementById('sel-m');
-entitySelectNode.innerHTML = '<option value="">Select Entity</option>';
-if (globalEcosystemData.HENTECH && globalEcosystemData.HENTECH.businesses) {
-globalEcosystemData.HENTECH.businesses.forEach((bizItem, index) => {
-entitySelectNode.innerHTML += <option value="${index}">${bizItem.name}&lt;/option>;
-});
-}
-}
-
-window.loadSubList = function() {
-const entityIndexValue = document.getElementById('sel-m').value;
-const locationSelectNode = document.getElementById('sel-s');
-locationSelectNode.innerHTML = '<option value="">Select Site Location</option>';
-
-if (entityIndexValue !== '') {
-const selectedBusinessItem = globalEcosystemData.HENTECH.businesses[entityIndexValue];
-if (selectedBusinessItem && selectedBusinessItem.sites) {
-selectedBusinessItem.sites.forEach((siteItem, index) => {
-const labelText = siteItem.type === 'kenya' ? ${siteItem.county} ($`{siteItem.subcounty})` :${siteItem.city}, {index}">${labelText}&lt;/option>;
-});
-}
-}
-};
-
-window.autoFillWorkerName = function() {
-const entityIndexValue = document.getElementById('sel-m').value;
-const siteIndexValue = document.getElementById('sel-s').value;
-const phoneInputNode = document.getElementById('w-contact');
-const nameInputNode = document.getElementById('w-name');
-
-if (entityIndexValue !== '' && siteIndexValue !== '') {
-const targetedSite = globalEcosystemData.HENTECH.businesses[entityIndexValue].sites[siteIndexValue];
-if (targetedSite && targetedSite.worker) {
-nameInputNode.value = targetedSite.worker.name || '';
-phoneInputNode.value = targetedSite.worker.contact || '';
-} else {
-nameInputNode.value = '';
-phoneInputNode.value = '';
-}
-}
-};
-
-window.handleEmailInputEvents = function() {
-const inputStringValue = document.getElementById('email').value.trim();
-const roleDropdownNode = document.getElementById('role');
-
-if (inputStringValue.toLowerCase() === 'hentech_marketing') {
-roleDropdownNode.value = 'marketing';
-toggleRoleUI();
-}
-};
-
-window.autoFillMarketingDetails = function() {
-const operatorNameValue = document.getElementById('mkt-name').value.trim();
-const targetResetButton = document.getElementById('btn-mkt-reset');
-
-if (globalEcosystemData.HENTECH_MARKETING_MANAGE) {
-const lookupRecord = globalEcosystemData.HENTECH_MARKETING_MANAGE.find(item => item.name.toLowerCase() === operatorNameValue.toLowerCase());
-if (lookupRecord && lookupRecord.resetRequested) {
-targetResetButton.textContent = "Reset Pin Pending Approval";
-targetResetButton.disabled = true;
-} else {
-targetResetButton.textContent = "Reset Password";
-targetResetButton.disabled = false;
-}
-}
-};
-
-window.triggerMarketingPasswordReset = async function() {
-const operatorNameValue = document.getElementById('mkt-name').value.trim();
-if (!operatorNameValue) {
-alert('Please fill out your Marketing Operator Name first.');
-return;
-}
-
-if (!globalEcosystemData.HENTECH_MARKETING_MANAGE) {
-globalEcosystemData.HENTECH_MARKETING_MANAGE = [];
-}
-
-let targetRecord = globalEcosystemData.HENTECH_MARKETING_MANAGE.find(item => item.name.toLowerCase() === operatorNameValue.toLowerCase());
-if (!targetRecord) {
-alert('Marketing Profile name unrecognized inside operational logs.');
-return;
-}
-
-targetRecord.resetRequested = true;
-await saveSystemEcosystemData();
-alert('Password verification wipe logged. Awaiting Master Manager Clearance.');
-autoFillMarketingDetails();
-};
-
-window.handleCountyChange = function(contextMode) {
-const selectedCounty = document.getElementById(contextMode === 'mgr' ? 'new-s-county' : '').value;
-const subcountySelectNode = document.getElementById(contextMode === 'mgr' ? 'new-s-subcounty' : '');
-subcountySelectNode.innerHTML = '<option value="">Select Sub-County</option>';
-
-if (selectedCounty && geographicalRegistry[selectedCounty]) {
-geographicalRegistry[selectedCounty].forEach(subName => {
-subcountySelectNode.innerHTML += <option value="${subName}">${subName}&lt;/option>;
-});
-}
-};
-
-window.handleLocationTypeChange = function(contextMode) {
-const selectedType = document.getElementById('new-s-type').value;
-const kenyaInputsGrid = document.getElementById('mgr-geo-kenya-inputs');
-const internationalInputsGrid = document.getElementById('mgr-geo-intl-inputs');
-
-if (selectedType === 'kenya') {
-kenyaInputsGrid.classList.remove('hidden');
-internationalInputsGrid.classList.add('hidden');
-} else {
-kenyaInputsGrid.classList.add('hidden');
-internationalInputsGrid.classList.remove('hidden');
-}
-};
-
-// Authentication and Access Node Clearance Controls
-window.handleAuth = async function() {
-const emailInputString = document.getElementById('email').value.trim();
-const roleSelected = document.getElementById('role').value;
-
-if (!emailInputString) {
-alert('Identification criteria parameters missing.');
-return;
-}
-
-if (roleSelected === 'manager') {
-const passwordEntered = document.getElementById('pass').value;
-if (globalEcosystemData.HENTECH && passwordEntered === globalEcosystemData.HENTECH.password) {
-activeSessionNode = { role: 'manager', email: emailInputString };
-localStorage.setItem('biz_session', JSON.stringify(activeSessionNode));
-renderActiveDashboard();
-} else {
-alert('Access Denied. Verification Key Sequence Invalid.');
-}
-}
-else if (roleSelected === 'worker') {
-const selectedEntityIndex = document.getElementById('sel-m').value;
-const selectedSiteIndex = document.getElementById('sel-s').value;
-const enteredName = document.getElementById('w-name').value.trim();
-const enteredContact = document.getElementById('w-contact').value.trim();
-
-if (selectedEntityIndex === '' || selectedSiteIndex === '' || !enteredName || !enteredContact) {
-alert('Please check and fill out all operator access parameters.');
-return;
-}
-
-const activeTargetSite = globalEcosystemData.HENTECH.businesses[selectedEntityIndex].sites[selectedSiteIndex];
-
-if (authInterfaceMode === 'new') {
-if (activeTargetSite.worker) {
-alert('This specific location already hosts an operator profile node.');
-return;
-}
-if (!activeTargetSite.pendingApprovals) activeTargetSite.pendingApprovals = [];
-
-const registrationPayload = { name: enteredName, contact: enteredContact, email: emailInputString };
-activeTargetSite.pendingApprovals.push(registrationPayload);
-await saveSystemEcosystemData();
-alert('Access requests logged successfully. Awaiting Manager authorization clearing sequence.');
-setMode('login');
-} else {
-if (activeTargetSite.worker && activeTargetSite.worker.email === emailInputString && activeTargetSite.worker.name.toLowerCase() === enteredName.toLowerCase()) {
-activeSessionNode = { role: 'worker', email: emailInputString, bIndex: selectedEntityIndex, sIndex: selectedSiteIndex, name: enteredName };
-localStorage.setItem('biz_session', JSON.stringify(activeSessionNode));
-renderActiveDashboard();
-} else {
-alert('Operator credentials missing or currently stuck in clearing pipeline.');
-}
-}
-}
-else if (roleSelected === 'marketing') {
-const enteredMarketingName = document.getElementById('mkt-name').value.trim();
-const enteredMarketingPass = document.getElementById('mkt-pass').value;
-
-if (!enteredMarketingName || !enteredMarketingPass) {
-alert('Please submit full tracking matrix components.');
-return;
-}
-
-if (!globalEcosystemData.HENTECH_MARKETING_MANAGE) {
-globalEcosystemData.HENTECH_MARKETING_MANAGE = [];
-}
-
-if (authInterfaceMode === 'new') {
-const checkedDuplicate = globalEcosystemData.HENTECH_MARKETING_MANAGE.find(item => item.name.toLowerCase() === enteredMarketingName.toLowerCase());
-if (checkedDuplicate) {
-alert('Marketing workspace identity mapping match duplicate located.');
-return;
-}
-const newMarketingProfile = { name: enteredMarketingName, pass: enteredMarketingPass, resetRequested: false };
-globalEcosystemData.HENTECH_MARKETING_MANAGE.push(newMarketingProfile);
-await saveSystemEcosystemData();
-alert('Marketing Specialist logged. Operational access authorized.');
-authInterfaceMode = 'login';
-setMode('login');
-} else {
-const accountMatch = globalEcosystemData.HENTECH_MARKETING_MANAGE.find(item => item.name.toLowerCase() === enteredMarketingName.toLowerCase() && item.pass === enteredMarketingPass);
-if (accountMatch) {
-if (accountMatch.resetRequested) {
-alert('Your console mapping is locked down pending a administrative password reset sequence.');
-return;
-}
-activeSessionNode = { role: 'marketing', name: enteredMarketingName };
-localStorage.setItem('biz_session', JSON.stringify(activeSessionNode));
-renderActiveDashboard();
-} else {
-alert('Invalid Marketing authentication credentials.');
-}
-}
-}
-};
-
-window.logout = function() {
-activeSessionNode = null;
-localStorage.removeItem('biz_session');
-document.getElementById('dashboard').classList.add('hidden');
-document.getElementById('auth-screen').classList.remove('hidden');
-document.getElementById('mgr-ui').classList.add('hidden');
-document.getElementById('w-ui').classList.add('hidden');
-document.getElementById('mkt-ui').classList.add('hidden');
-};
-
-// Dashboard Hub Orchestrators
-function renderActiveDashboard() {
-if (!activeSessionNode) return;
-document.getElementById('auth-screen').classList.add('hidden');
-document.getElementById('dashboard').classList.remove('hidden');
-
-const tagText = activeSessionNode.role === 'manager' ? SYSTEM CHIEF CONSOLE:${activeSessionNode.email}: activeSessionNode.role === 'marketing' ?MARKETING DESK: {activeSessionNode.name}`;
-document.getElementById('user-tag').textContent = tagText;
-
-if (activeSessionNode.role === 'manager') {
-document.getElementById('mgr-ui').classList.remove('hidden');
-switchMgrTab('entities');
-} else if (activeSessionNode.role === 'worker') {
-document.getElementById('w-ui').classList.remove('hidden');
-renderWorkerConsoleGrid();
-} else if (activeSessionNode.role === 'marketing') {
-document.getElementById('mkt-ui').classList.remove('hidden');
-renderMarketingSystemMatrix();
-}
-}
-
-function synchronizeUIRendering() {
-if (!activeSessionNode) return;
-
-if (activeSessionNode.role === 'manager') {
-updateManagerAlertCounters();
-const activeManagerTab = document.querySelector('.tab-btn.active').id;
-if (activeManagerTab === 'tab-entities') {
-focusedEntityIndex === null ? renderEcosystemBusinessBlocks() : renderTargetEntitySubstructure(focusedEntityIndex);
-} else if (activeManagerTab === 'tab-approvals') {
-renderManagerClearanceFeed();
-} else if (activeManagerTab === 'tab-mkt-leads') {
-renderManagerMarketingTrackers();
-} else if (activeManagerTab === 'tab-missing') {
-renderManagerMissingReportsTab();
-} else if (activeManagerTab === 'tab-insights') {
-renderManagerFinancialInsights();
-} else if (activeManagerTab === 'tab-workers') {
-renderManagerStaffProfilesTab();
-}
-} else if (activeSessionNode.role === 'worker') {
-renderWorkerConsoleGrid();
-} else if (activeSessionNode.role === 'marketing') {
-renderMarketingSystemMatrix();
-}
-}
-
-function updateManagerAlertCounters() {
-let registrationAlertsCount = 0;
-if (globalEcosystemData.HENTECH && globalEcosystemData.HENTECH.businesses) {
-globalEcosystemData.HENTECH.businesses.forEach(bizItem => {
-if (bizItem.sites) {
-bizItem.sites.forEach(siteItem => {
-if (siteItem.pendingApprovals) registrationAlertsCount += siteItem.pendingApprovals.length;
-});
-}
-});
-}
-
-const approvalBadgeNode = document.getElementById('pending-count');
-if (registrationAlertsCount > 0) {
-approvalBadgeNode.textContent = registrationAlertsCount;
-approvalBadgeNode.classList.remove('hidden');
-} else {
-approvalBadgeNode.classList.add('hidden');
-}
-
-let passwordResetAlertsCount = 0;
-if (globalEcosystemData.HENTECH_MARKETING_MANAGE) {
-passwordResetAlertsCount = globalEcosystemData.HENTECH_MARKETING_MANAGE.filter(item => item.resetRequested).length;
-}
-
-const leadsCounterBadgeNode = document.getElementById('leads-count');
-if (passwordResetAlertsCount > 0) {
-leadsCounterBadgeNode.textContent = passwordResetAlertsCount;
-leadsCounterBadgeNode.classList.remove('hidden');
-} else {
-leadsCounterBadgeNode.classList.add('hidden');
-}
-}
-
-window.switchMgrTab = function(tabName) {
-document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-document.getElementById('tab-' + tabName).classList.add('active');
-
-document.getElementById('mgr-main-page').classList.add('hidden');
-document.getElementById('mgr-sub-page').classList.add('hidden');
-document.getElementById('mgr-approvals-page').classList.add('hidden');
-document.getElementById('mgr-mkt-leads-page').classList.add('hidden');
-document.getElementById('mgr-missing-page').classList.add('hidden');
-document.getElementById('mgr-insights-page').classList.add('hidden');
-document.getElementById('mgr-workers-page').classList.add('hidden');
-
-if (tabName === 'entities') {
-if (focusedEntityIndex === null) {
-document.getElementById('mgr-main-page').classList.remove('hidden');
-renderEcosystemBusinessBlocks();
-} else {
-document.getElementById('mgr-sub-page').classList.remove('hidden');
-renderTargetEntitySubstructure(focusedEntityIndex);
-}
-} else if (tabName === 'approvals') {
-document.getElementById('mgr-approvals-page').classList.remove('hidden');
-renderManagerClearanceFeed();
-} else if (tabName === 'mkt-leads') {
-document.getElementById('mgr-mkt-leads-page').classList.remove('hidden');
-renderManagerMarketingTrackers();
-} else if (tabName === 'missing') {
-document.getElementById('mgr-missing-page').classList.remove('hidden');
-renderManagerMissingReportsTab();
-} else if (tabName === 'insights') {
-document.getElementById('mgr-insights-page').classList.remove('hidden');
-renderManagerFinancialInsights();
-} else if (tabName === 'workers') {
-document.getElementById('mgr-workers-page').classList.remove('hidden');
-renderManagerStaffProfilesTab();
-}
-};
-
-// Manager View Controllers
-function renderEcosystemBusinessBlocks() {
-focusedEntityIndex = null;
-const containerListNode = document.getElementById('m-list');
-containerListNode.innerHTML = '';
-
-if (!globalEcosystemData.HENTECH || !globalEcosystemData.HENTECH.businesses) return;
-
-globalEcosystemData.HENTECH.businesses.forEach((bizItem, index) => {
-const dynamicRowTemplate = &lt;div class="biz-row" onclick="focusOnSpecificEntity(${index})">
-<div>
-<b style="font-size:1rem; color:var(--hentech-lightblue);">${bizItem.name}&lt;/b&gt; &lt;div style="color:var(--text-dim); font-size:0.72rem; margin-top:2px;"&gt;Category: ${bizItem.category || 'General'}</div>
-</div>
-<div style="text-align:right;">
-<span style="color:var(--accent); font-weight:700;">${bizItem.sites ? bizItem.sites.length : 0} Active Nodes&lt;/span&gt; &lt;/div&gt; &lt;/div>;
-containerListNode.innerHTML += dynamicRowTemplate;
-});
-}
-
-window.focusOnSpecificEntity = function(index) {
-focusedEntityIndex = index;
-document.getElementById('mgr-main-page').classList.add('hidden');
-document.getElementById('mgr-sub-page').classList.remove('hidden');
-renderTargetEntitySubstructure(index);
-};
-
-function renderTargetEntitySubstructure(businessIndex) {
-const structuralBusinessNode = globalEcosystemData.HENTECH.businesses[businessIndex];
-document.getElementById('current-m-title').textContent = structuralBusinessNode.name;
-
-const subContainerListNode = document.getElementById('s-list');
-subContainerListNode.innerHTML = '';
-
-buildSubCountyFormDropdowns();
-
-if (!structuralBusinessNode.sites) return;
-
-structuralBusinessNode.sites.forEach((siteItem, siteIndex) => {
-const locLabel = siteItem.type === 'kenya' ? ${siteItem.county} County — Sub-County: ${siteItem.subcounty} : ${siteItem.city}, ${siteItem.country};
-let operatorStringDetails = <span style="color:var(--danger);"&gt;No active operator profile assigned&lt;/span>;
-
-if (siteItem.worker) {
-operatorStringDetails = <span style="color:var(--accent);"&gt;Active Operator: ${siteItem.worker.name} (${siteItem.worker.contact})&lt;/span>;
-}
-
-let todayLogSummary = <div style="color:var(--text-dim); margin-top:6px; font-style:italic;"&gt;No performance metrics filed today.&lt;/div>;
-if (siteItem.logs && siteItem.logs.length > 0) {
-const calculatedLastItemIndex = siteItem.logs.length - 1;
-const topReportLog = siteItem.logs[calculatedLastItemIndex];
-if (topReportLog.date === getSystemDateString()) {
-todayLogSummary = &lt;div style="background:rgba(0,0,0,0.01); border:1px solid var(--border); padding:10px; border-radius:8px; margin-top:8px;"&gt; &lt;div style="display:flex; justify-content:space-between; margin-bottom:4px;"&gt; &lt;span style="color:var(--accent);"&gt;+ KSh ${Number(topReportLog.gain).toLocaleString()}</span>
-<span style="color:var(--danger);">- KSh ${Number(topReportLog.spent).toLocaleString()}&lt;/span&gt; &lt;/div&gt; &lt;div style="color:var(--text-main); font-size:0.75rem;"&gt;${topReportLog.note}</div>
-</div>`;
-}
-}
-
-const diagnosticBlockTemplate = &lt;div class="card" style="border-color: rgba(14, 165, 233, 0.15)"&gt; &lt;div style="display:flex; justify-content:space-between; align-items:start;"&gt; &lt;div&gt; &lt;h4 style="margin:0 0 4px 0; color:var(--text-main); font-size:0.95rem;"&gt;${locLabel}</h4>
-<div style="font-size:0.75rem;">{siteIndex})">Decommission Site</button>
-</div>
-${todayLogSummary} &lt;/div>;
-subContainerListNode.innerHTML += diagnosticBlockTemplate;
-});
-}
-
-function buildSubCountyFormDropdowns() {
-const countyDropNode = document.getElementById('new-s-county');
-countyDropNode.innerHTML = '<option value="">Select County</option>';
-Object.keys(geographicalRegistry).forEach(cName => {
-countyDropNode.innerHTML += <option value="${cName}">${cName}&lt;/option>;
-});
-}
-
-window.addM = async function() {
-const enteredBizName = document.getElementById('new-m-name').value.trim();
-const selectedCategory = document.getElementById('new-m-category').value;
-
-if (!enteredBizName || !selectedCategory) {
-alert('Please assign an Entity Name and choose a Business Category.');
-return;
-}
-
-if (!globalEcosystemData.HENTECH.businesses) globalEcosystemData.HENTECH.businesses = [];
-
-globalEcosystemData.HENTECH.businesses.push({
-name: enteredBizName,
-category: selectedCategory,
-sites: []
-});
-
-await saveSystemEcosystemData();
-document.getElementById('new-m-name').value = '';
-document.getElementById('new-m-category').value = '';
-renderEcosystemBusinessBlocks();
-};
-
-window.editMName = async function() {
-const newTitleVal = prompt("Provide the new structural naming nomenclature for this entity:", globalEcosystemData.HENTECH.businesses[focusedEntityIndex].name);
-if (newTitleVal && newTitleVal.trim() !== '') {
-globalEcosystemData.HENTECH.businesses[focusedEntityIndex].name = newTitleVal.trim();
-await saveSystemEcosystemData();
-renderTargetEntitySubstructure(focusedEntityIndex);
-}
-};
-
-window.addS = async function() {
-const selectedLocType = document.getElementById('new-s-type').value;
-let locationPayloadNode = { type: selectedLocType, logs: [], pendingApprovals: [] };
-
-if (selectedLocType === 'kenya') {
-const targetCounty = document.getElementById('new-s-county').value;
-const targetSubCounty = document.getElementById('new-s-subcounty').value;
-if (!targetCounty || !targetSubCounty) {
-alert('Please fill out all Kenyan location variables.');
-return;
-}
-locationPayloadNode.county = targetCounty;
-locationPayloadNode.subcounty = targetSubCounty;
-} else {
-const inputCountry = document.getElementById('new-s-country').value.trim();
-const inputCity = document.getElementById('new-s-city').value.trim();
-if (!inputCountry || !inputCity) {
-alert('Please explicitly specify the International City and Country boundaries.');
-return;
-}
-locationPayloadNode.country = inputCountry;
-locationPayloadNode.city = inputCity;
-}
-
-globalEcosystemData.HENTECH.businesses[focusedEntityIndex].sites.push(locationPayloadNode);
-await saveSystemEcosystemData();
-
-document.getElementById('new-s-country').value = '';
-document.getElementById('new-s-city').value = '';
-renderTargetEntitySubstructure(focusedEntityIndex);
-};
-
-window.removeS = async function(siteIndex) {
-if (confirm('Decommission this structural site? This operation wipes localized historical data parameters.')) {
-globalEcosystemData.HENTECH.businesses[focusedEntityIndex].sites.splice(siteIndex, 1);
-await saveSystemEcosystemData();
-renderTargetEntitySubstructure(focusedEntityIndex);
-}
-};
-
-function renderManagerClearanceFeed() {
-const clearanceFeedContainer = document.getElementById('approval-list');
-clearanceFeedContainer.innerHTML = '';
-let clearanceItemCounter = 0;
-
-if (!globalEcosystemData.HENTECH || !globalEcosystemData.HENTECH.businesses) return;
-
-globalEcosystemData.HENTECH.businesses.forEach((bizItem, bizIdx) => {
-if (bizItem.sites) {
-bizItem.sites.forEach((siteItem, siteIdx) => {
-if (siteItem.pendingApprovals) {
-siteItem.pendingApprovals.forEach((appItem, appIdx) => {
-clearanceItemCounter++;
-const locLabel = siteItem.type === 'kenya' ? ${siteItem.county} ($`{siteItem.subcounty})` :${siteItem.city}, ${siteItem.country};
-
-const structuralTemplate = &lt;div class="card" style="border-color: var(--primary);"&gt; &lt;div style="display:flex; justify-content:space-between; align-items:center;"&gt; &lt;div&gt; &lt;b style="color:var(--hentech-lightblue); font-size:0.9rem;"&gt;${appItem.name}</b>
-<div style="color:var(--text-dim); font-size:0.75rem; margin-top:2px;">
-Target: {locLabel} <br>
-Contact Coordinate: {appItem.email}
-</div>
-</div>
-<div style="display:flex; gap:6px;">
-<button class="btn-primary btn-sm" onclick="executeClearanceAction({siteIdx}, {bizIdx}, {appIdx}, 'reject')">Deny</button>
-</div>
-</div>
-</div>`;
-clearanceFeedContainer.innerHTML += structuralTemplate;
-});
-}
-});
-}
-});
-
-if (clearanceItemCounter === 0) {
-clearanceFeedContainer.innerHTML = '<p style="color:var(--text-dim); font-style:italic;">All access pipelines cleared. No operator profiles require authorization profiles currently.</p>';
-}
-}
-
-window.executeClearanceAction = async function(bizIdx, siteIdx, appIdx, actionType) {
-const targetSite = globalEcosystemData.HENTECH.businesses[bizIdx].sites[siteIdx];
-const payload = targetSite.pendingApprovals[appIdx];
-
-if (actionType === 'approve') {
-targetSite.worker = {
-name: payload.name,
-contact: payload.contact,
-email: payload.email
-};
-}
-
-targetSite.pendingApprovals.splice(appIdx, 1);
-await saveSystemEcosystemData();
-renderManagerClearanceFeed();
-};
-
-function renderManagerMarketingTrackers() {
-const listContainerNode = document.getElementById('mgr-leads-list');
-listContainerNode.innerHTML = '';
-let activeElementsCount = 0;
-
-if (globalEcosystemData.HENTECH_MARKETING_MANAGE) {
-globalEcosystemData.HENTECH_MARKETING_MANAGE.forEach((operatorItem, operatorIdx) => {
-if (operatorItem.resetRequested) {
-activeElementsCount++;
-const structuralMarkupTemplate = &lt;div class="card" style="border-color: var(--danger)"&gt; &lt;div style="display:flex; justify-content:space-between; align-items:center;"&gt; &lt;div&gt; &lt;b style="color:var(--danger)"&gt;WIPE/RESET CLEARANCE REQUESTED&lt;/b&gt; &lt;div style="color:var(--text-dim); font-size:0.75rem; margin-top:2px;"&gt;Specialist Name: ${operatorItem.name}</div>
-</div>
-<button class="btn-primary btn-sm" onclick="authorizeMarketingCredentialWipe(${operatorIdx})"&gt;Approve & Wipe Security Key&lt;/button&gt; &lt;/div&gt; &lt;/div>;
-listContainerNode.innerHTML += structuralMarkupTemplate;
-}
-});
-}
-
-if (activeElementsCount === 0) {
-listContainerNode.innerHTML = '<p style="color:var(--text-dim); font-style:italic;">No administrative overrides or marketing specialist reset parameters require verification profiles.</p>';
-}
-}
-
-window.authorizeMarketingCredentialWipe = async function(operatorIndex) {
-const targetOperator = globalEcosystemData.HENTECH_MARKETING_MANAGE[operatorIndex];
-const newlyCreatedPINSequence = prompt(Enter a new verification password map for profile: ${targetOperator.name}`);
-
-if (newlyCreatedPINSequence && newlyCreatedPINSequence.trim() !== '') {
-targetOperator.pass = newlyCreatedPINSequence.trim();
-targetOperator.resetRequested = false;
-await saveSystemEcosystemData();
-alert('Security Key reassigned. Remote console interface unlocked.');
-renderManagerMarketingTrackers();
-}
-};
-
-function renderManagerMissingReportsTab() {
-const containerNode = document.getElementById('missing-list');
-containerNode.innerHTML = '';
-let overduesCounter = 0;
-const systemTodayString = getSystemDateString();
-
-if (!globalEcosystemData.HENTECH || !globalEcosystemData.HENTECH.businesses) return;
-
-globalEcosystemData.HENTECH.businesses.forEach(bizItem => {
-if (bizItem.sites) {
-bizItem.sites.forEach(siteItem => {
-let hasFiledToday = false;
-if (siteItem.logs) {
-hasFiledToday = siteItem.logs.some(logItem => logItem.date === systemTodayString);
-}
-if (!hasFiledToday && siteItem.worker) {
-overduesCounter++;
-const locationLabel = siteItem.type === 'kenya' ? ${siteItem.county} ($`{siteItem.subcounty})` :${siteItem.city}, {bizItem.name} — {siteItem.worker.name} (${siteItem.worker.contact})&lt;/small&gt; &lt;/div&gt; &lt;span class="badge-status status-cross"&gt;⛌ Overdue&lt;/span&gt; &lt;/div>;
-}
-});
-}
-});
-
-if (overduesCounter === 0) {
-containerNode.innerHTML = '<p style="color:var(--accent); font-style:italic;">Perfect compliance! Every active operator node has filed metrics for the current date interval.</p>';
-}
-}
-
-function renderManagerFinancialInsights() {
-const rootContainerNode = document.getElementById('insights-list');
-rootContainerNode.innerHTML = '';
-
-let overallEcosystemGain = 0;
-let overallEcosystemSpent = 0;
-
-if (globalEcosystemData.HENTECH && globalEcosystemData.HENTECH.businesses) {
-globalEcosystemData.HENTECH.businesses.forEach(bizItem => {
-let entityGain = 0;
-let entitySpent = 0;
-
-if (bizItem.sites) {
-bizItem.sites.forEach(siteItem => {
-if (siteItem.logs) {
-siteItem.logs.forEach(logItem => {
-entityGain += Number(logItem.gain || 0);
-entitySpent += Number(logItem.spent || 0);
-});
-}
-});
-}
-
-overallEcosystemGain += entityGain;
-overallEcosystemSpent += entitySpent;
-
-const aggregateNetMargin = entityGain - entitySpent;
-
-rootContainerNode.innerHTML += &lt;div class="card" style="background: var(--surface-light);"&gt; &lt;h4 style="margin:0 0 10px 0; color:var(--hentech-lightblue); font-size:1rem;"&gt;${bizItem.name} Cumulative Summary</h4>
-<div class="stat-grid">
-<div class="stat-box" style="background:#fff;"><span class="stat-label">Total Revenue</span><b style="color:var(--accent); font-size:1rem;">KSh latex
-{entityGain.toLocaleString()}&lt;/b&gt;&lt;/div&gt; &lt;div class="stat-box" style="background:#fff;"&gt;&lt;span class="stat-label"&gt;Total Overhead&lt;/span&gt;&lt;b style="color:var(--danger); font-size:1rem;"&gt;KSh 
-
-{entitySpent.toLocaleString()}</b></div>
-<div class="stat-box" style="background:#fff;"><span class="stat-label">Net Performance Margin</span><b style="color:{aggregateNetMargin.toLocaleString()}</b></div>
-</div>
-</div>`;
-});
-}
-
-const calculatedEcosystemNetProfitVal = overallEcosystemGain - overallEcosystemSpent;
-const macroStructuralSummaryBlock = &lt;div class="card" style="border-color: var(--accent); background: #ffffff;"&gt; &lt;h3 style="margin-top:0; color:var(--text-main); text-transform:uppercase; letter-spacing:1px; font-size:1.1rem;"&gt;Ecosystem Macro Aggregates&lt;/h3&gt; &lt;div class="stat-grid"&gt; &lt;div class="stat-box"&gt;&lt;span class="stat-label"&gt;Consolidated Inbound Flows&lt;/span&gt;&lt;b style="color:var(--accent); font-size:1.2rem;"&gt;KSh ${overallEcosystemGain.toLocaleString()}</b></div>
-<div class="stat-box"><span class="stat-label">Consolidated Expenditures</span><b style="color:var(--danger); font-size:1.2rem;">KSh ${overallEcosystemSpent.toLocaleString()}&lt;/b&gt;&lt;/div&gt; &lt;div class="stat-box"&gt;&lt;span class="stat-label"&gt;Consolidated Net Operational Value&lt;/span&gt;&lt;b style="color:${calculatedEcosystemNetProfitVal >= 0 ? 'var(--accent)' : 'var(--danger)'}; font-size:1.2rem;">KSh ${calculatedEcosystemNetProfitVal.toLocaleString()}&lt;/b&gt;&lt;/div&gt; &lt;/div&gt; &lt;/div&gt; &lt;hr style="border:0; border-top:1px solid var(--border); margin:20px 0;">;
-
-rootContainerNode.innerHTML = macroStructuralSummaryBlock + rootContainerNode.innerHTML;
-}
-
-function renderManagerStaffProfilesTab() {
-const rootProfilesViewNode = document.getElementById('staff-list');
-rootProfilesViewNode.innerHTML = '';
-let staffNodesCounter = 0;
-
-if (!globalEcosystemData.HENTECH || !globalEcosystemData.HENTECH.businesses) return;
-
-globalEcosystemData.HENTECH.businesses.forEach(bizItem => {
-if (bizItem.sites) {
-bizItem.sites.forEach(siteItem => {
-if (siteItem.worker) {
-staffNodesCounter++;
-const siteLocationLabel = siteItem.type === 'kenya' ? ${siteItem.county} (${siteItem.subcounty}) : ${siteItem.city}, ${siteItem.country};
-rootProfilesViewNode.innerHTML += &lt;div class="worker-card"&gt; &lt;div class="worker-info"&gt; &lt;b&gt;${siteItem.worker.name}</b>
-<small>Enterprise Account ID: ${siteItem.worker.email} | Wire: ${siteItem.worker.contact}</small>
-<small style="color:var(--secondary); margin-top:3px;">Operational Domain: ${bizItem.name} — Site Room: ${siteLocationLabel}</small>
-</div>
-<span class="badge-status status-tick">✓ Verified</span>
-</div>`;
-}
-});
-}
-});
-
-if (staffNodesCounter === 0) {
-rootProfilesViewNode.innerHTML = '<p style="color:var(--text-dim); font-style:italic;">No active operators deployed across running site matrices.</p>';
-}
-}
-
-// Operator Console Actions
-function renderWorkerConsoleGrid() {
-const businessIndex = activeSessionNode.bIndex;
-const siteIndex = activeSessionNode.sIndex;
-
-const selectedBusinessItem = globalEcosystemData.HENTECH.businesses[businessIndex];
-const selectedSiteItem = selectedBusinessItem.sites[siteIndex];
-
-const locationLabel = selectedSiteItem.type === 'kenya' ? ${selectedSiteItem.county} ($`{selectedSiteItem.subcounty})` :${selectedSiteItem.city}, {selectedBusinessItem.name} — Workspace Room: ${locationLabel};
-
-const historicalLogViewNode = document.getElementById('w-history');
-historicalLogViewNode.innerHTML = '';
-
-if (selectedSiteItem.logs) {
-[...selectedSiteItem.logs].reverse().forEach(logItem => {
-historicalLogViewNode.innerHTML += &lt;div class="log-item"&gt; &lt;div style="display:flex; justify-content:space-between; font-weight:600; font-size:0.8rem; margin-bottom:2px;"&gt; &lt;span style="color:var(--secondary);"&gt;${logItem.date}</span>
-<div>
-<span style="color:var(--accent); margin-right:8px;">+ KSh {Number(logItem.spent).toLocaleString()}</span>
-</div>
-</div>
-<div style="color:var(--text-main); font-size:0.78rem;">${logItem.note}&lt;/div&gt; &lt;/div>;
-});
-}
-
-const entryFormInterfaceBlock = document.getElementById('w-form');
-const processingLockBlock = document.getElementById('w-locked');
-
-let checkedDailyEntryLog = null;
-if (selectedSiteItem.logs) {
-checkedDailyEntryLog = selectedSiteItem.logs.find(logItem => logItem.date === getSystemDateString());
-}
-
-if (checkedDailyEntryLog) {
-entryFormInterfaceBlock.classList.add('hidden');
-processingLockBlock.remove('hidden');
-document.getElementById('lock-msg').innerHTML = Performance snapshot registered.&lt;br&gt; &lt;span style="color:var(--accent)"&gt;Revenue Matrix: KSh${Number(checkedDailyEntryLog.gain).toLocaleString()}</span> |
-<span style="color:var(--danger)">Expenditures Matrix: KSh ${Number(checkedDailyEntryLog.spent).toLocaleString()}&lt;/span>;
-} else {
-processingLockBlock.classList.add('hidden');
-entryFormInterfaceBlock.classList.remove('hidden');
-}
-
-renderOperatorMarketingInbox(selectedSiteItem);
-}
-
-function renderOperatorMarketingInbox(targetSiteNode) {
-const inboxElementNode = document.getElementById('w-inbox');
-inboxElementNode.innerHTML = '';
-
-if (!globalEcosystemData.HENTECH_MARKETING_LEADS) return;
-
-let communicationThreadsCount = 0;
-globalEcosystemData.HENTECH_MARKETING_LEADS.forEach(leadItem => {
-const hasMatchedCoordinates = leadItem.assignedSiteId === B${activeSessionNode.bIndex}_S${activeSessionNode.sIndex};
-
-if (hasMatchedCoordinates) {
-communicationThreadsCount++;
-let localizedRepliesHTML = '';
-
-leadItem.replies.forEach(replyItem => {
-localizedRepliesHTML += &lt;div class="reply-box"&gt; &lt;b&gt;${replyItem.author}:</b> {replyItem.date}</span>
-</div>`;
-});
-
-const leadCardTemplate = &lt;div class="card" style="background:rgba(0,112,243,0.01); border-color:rgba(0,112,243,0.15); margin-bottom:12px; padding:12px;"&gt; &lt;span class="showcase-tag tag-poultry" style="margin-bottom:4px;"&gt;Dispatched Order Request Thread&lt;/span&gt; &lt;div style="font-weight:700; font-size:0.85rem; color:var(--text-main);"&gt;Product Target: ${leadItem.product} (Qty: ${leadItem.quantity})&lt;/div&gt; &lt;div style="color:var(--text-dim); font-size:0.75rem; margin-top:2px;"&gt;Target Address: ${leadItem.location} | Client Link: ${leadItem.contact}&lt;/div&gt; &lt;div style="margin-top:8px;"&gt;${localizedRepliesHTML}</div>
-<div style="display:flex; gap:6px; margin-top:8px;">
-<input type="text" id="input-reply-${leadItem.id}" placeholder="Write response update to marketing desk..." style="margin:0; padding:6px;"&gt; &lt;button class="btn-primary btn-sm" onclick="sendOperatorInboxReply('${leadItem.id}')">Submit Update</button>
-</div>
-</div>`;
-inboxElementNode.innerHTML += leadCardTemplate;
-}
-});
-
-if (communicationThreadsCount > 0) {
-inboxElementNode.innerHTML = <h4 style="color:var(--accent); margin-top:0;"&gt;Assigned Active Logistics Pipelines&lt;/h4> + inboxElementNode.innerHTML + <hr style="border:0; border-top:1px solid var(--border); margin:15px 0;">;
-}
-}
-
-window.openEcosystemNav = function() {
-document.getElementById('ecosystemNav').classList.add('open');
-document.getElementById('navBackdrop').classList.add('open');
-
-const portalHolderView = document.getElementById('portal-holder');
-document.getElementById('portalMenuText').textContent = portalHolderView.classList.contains('hidden') ? "Open Command Portal" : "Return to Public Shop";
-};
-
-window.closeEcosystemNav = function() {
-document.getElementById('ecosystemNav').classList.remove('open');
-document.getElementById('navBackdrop').classList.remove('open');
-};
-
-window.sendOperatorInboxReply = async function(leadId) {
-const inputField = document.getElementById(input-reply-${leadId}`);
-const textMessage = inputField.value.trim();
-
-if (!textMessage) {
-alert('Please compose your message text context first.');
-return;
-}
-
-const targetLeadItem = globalEcosystemData.HENTECH_MARKETING_LEADS.find(item => item.id === leadId);
-targetLeadItem.replies.push({
-author: Operator ${activeSessionNode.name}`,
-message: textMessage,
-date: getSystemDateString()
-});
-
-await saveSystemEcosystemData();
-inputField.value = '';
-renderWorkerConsoleGrid();
-};
-
-window.sendReport = async function() {
-const inputGainValue = document.getElementById('g-in').value;
-const inputSpentValue = document.getElementById('s-in').value;
-const inputNoteValue = document.getElementById('note-in').value.trim();
-
-if (!inputGainValue || !inputSpentValue || !inputNoteValue) {
-alert('Metrics field criteria incomplete.');
-return;
-}
-
-const targetBusinessIndex = activeSessionNode.bIndex;
-const targetSiteIndex = activeSessionNode.sIndex;
-
-const newDailyLogNode = {
-gain: inputGainValue,
-spent: inputSpentValue,
-note: inputNoteValue,
-date: getSystemDateString()
-};
-
-if (!globalEcosystemData.HENTECH.businesses[targetBusinessIndex].sites[targetSiteIndex].logs) {
-globalEcosystemData.HENTECH.businesses[targetBusinessIndex].sites[targetSiteIndex].logs = [];
-}
-
-globalEcosystemData.HENTECH.businesses[targetBusinessIndex].sites[targetSiteIndex].logs.push(newDailyLogNode);
-await saveSystemEcosystemData();
-
-document.getElementById('g-in').value = '';
-document.getElementById('s-in').value = '';
-document.getElementById('note-in').value = '';
-
-renderWorkerConsoleGrid();
-};
-
-// Marketing Matrix Controls
-function renderMarketingSystemMatrix() {
-const leadsInboxElementNode = document.getElementById('mkt-leads-inbox');
-leadsInboxElementNode.innerHTML = '';
-
-if (!globalEcosystemData.HENTECH_MARKETING_LEADS) {
-globalEcosystemData.HENTECH_MARKETING_LEADS = [];
-}
-
-globalEcosystemData.HENTECH_MARKETING_LEADS.forEach(leadItem => {
-let entityAndSiteOptionsHTML = '<option value="">Route to Site Hub Room</option>';
-if (globalEcosystemData.HENTECH && globalEcosystemData.HENTECH.businesses) {
-globalEcosystemData.HENTECH.businesses.forEach((bizItem, bizIdx) => {
-if (bizItem.sites) {
-bizItem.sites.forEach((siteItem, siteIdx) => {
-const trackingIdentifier = B${bizIdx}_S{bizItem.name} — {siteItem.subcounty}):{siteItem.city}, {trackingIdentifier}" {dropdownLocationLabel}</option>`;
-});
-}
-});
-}
-
-let historyLogThreadsHTML = '';
-leadItem.replies.forEach(replyItem => {
-historyLogThreadsHTML += &lt;div class="reply-box" style="border-left-color: var(--secondary); color: var(--text-main);"&gt; &lt;b style="color:var(--secondary);"&gt;${replyItem.author}:</b> ${replyItem.message} &lt;span style="font-size:0.65rem; color:var(--text-dim); display:block;"&gt;${replyItem.date}</span>
-</div>`;
-});
-
-const blockCardStructureMarkup = &lt;div class="card" style="background: var(--surface); border-color: var(--border);"&gt; &lt;div style="display:flex; justify-content:space-between; align-items:start; margin-bottom:8px;"&gt; &lt;div&gt; &lt;b style="font-size:1rem; color:var(--text-main);"&gt;${leadItem.product}</b>
-<div style="color:var(--text-dim); font-size:0.75rem; margin-top:2px;">
-Req Quantity Vol: {leadItem.location} | Client Link: {leadItem.id}', this.value)">
-{historyLogThreadsHTML}</div>
-<div style="display:grid; grid-template-columns: 1fr auto; gap:6px; align-items:center;">
-<input type="text" id="mkt-reply-input-{leadItem.id}')" style="height:100%;">Dispatch Note</button>
-</div>
-</div>`;
-leadsInboxElementNode.innerHTML += blockCardStructureMarkup;
-});
-
-if (globalEcosystemData.HENTECH_MARKETING_LEADS.length === 0) {
-leadsInboxElementNode.innerHTML = '<p style="color:var(--text-dim); font-style:italic;">No customer product leads found on tracking channel maps.</p>';
-}
-
-renderMarketingDirectoryGrid();
-}
-
-window.routeMarketingLeadToSite = async function(leadId, routingSiteIdentifier) {
-const targetedLeadRecord = globalEcosystemData.HENTECH_MARKETING_LEADS.find(item => item.id === leadId);
-targetedLeadRecord.assignedSiteId = routingSiteIdentifier;
-await saveSystemEcosystemData();
-renderMarketingSystemMatrix();
-};
-
-window.sendMarketingDeskReply = async function(leadId) {
-const inputFieldElementNode = document.getElementById(mkt-reply-input-${leadId}`);
-const composedMessageString = inputFieldElementNode.value.trim();
-
-if (!composedMessageString) {
-alert('Please generate input message character arrays before transmission.');
-return;
-}
-
-const targetedLeadRecord = globalEcosystemData.HENTECH_MARKETING_LEADS.find(item => item.id === leadId);
-targetedLeadRecord.replies.push({
-author: Marketing Desk (${activeSessionNode.name})`,
-message: composedMessageString,
-date: getSystemDateString()
-});
-
-await saveSystemEcosystemData();
-inputFieldElementNode.value = '';
-renderMarketingSystemMatrix();
-};
-
-function renderMarketingDirectoryGrid() {
-const directoryViewListNode = document.getElementById('mkt-directory-list');
-directoryViewListNode.innerHTML = '';
-
-if (!globalEcosystemData.HENTECH || !globalEcosystemData.HENTECH.businesses) return;
-
-globalEcosystemData.HENTECH.businesses.forEach(bizItem => {
-if (bizItem.sites) {
-bizItem.sites.forEach(siteItem => {
-const roomLabel = siteItem.type === 'kenya' ? ${siteItem.county} (${siteItem.subcounty}) : ${siteItem.city}, ${siteItem.country};
-const operationalContactString = siteItem.worker ? ${siteItem.worker.name} — Contact Wire: ${siteItem.worker.contact} : 'No deployment assigned';
-
-directoryViewListNode.innerHTML += &lt;div class="directory-item"&gt; &lt;b style="color:var(--hentech-lightblue);"&gt;${bizItem.name} Portal Node</b><br>
-Coordinate Space: ${roomLabel}&lt;br&gt; &lt;span style="color:var(--accent); font-size:0.72rem;"&gt;Desk Matrix: ${operationalContactString}&lt;/span&gt; &lt;/div>;
-});
-}
-});
-}
-
-// Execute Initial Data Hydration Functions on Mount Loop
-listenToEcosystemStream();
-</script>
-
+    <!-- Floating Submission Bubble -->
+    <div id="submitBubble" class="transparent-bubble-toast" role="status" aria-live="polite"></div>
+
+    <!-- Welcome Animation Before Opening Website (4 Seconds Word-by-Word) -->
+    <div id="welcomeOverlay">
+        <div class="welcome-icon">🌱</div>
+        <h2 class="welcome-heading">
+            <span class="welcome-word" style="--d:0s">welcome</span>
+            <span class="welcome-word" style="--d:0.2s">to</span>
+            <span class="welcome-word highlight" style="--d:0.4s">hentech</span>
+            <span class="welcome-word highlight" style="--d:0.6s">kenya</span>
+            <span class="welcome-break"></span>
+            <span class="welcome-word" style="--d:0.8s">home</span>
+            <span class="welcome-word" style="--d:1.0s">of</span>
+            <span class="welcome-word" style="--d:1.2s">all</span>
+            <span class="welcome-word" style="--d:1.4s">farmers</span>
+        </h2>
+        <div class="welcome-loader">
+            <div class="welcome-loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Top Navigation -->
+    <header class="navbar">
+        <div class="nav-left">
+            <div class="logo" id="hentectBrandTrigger" title="Triple tap Hentect for Admin">
+                <span class="logo-icon">🌱</span>
+                <div>
+                    <h1>HENTECT <span>AGRO MARKET</span></h1>
+                    <small>Direct From Farmers • Livestock & Crops</small>
+                </div>
+            </div>
+        </div>
+
+        <nav class="nav-links">
+            <button type="button" id="navMarketBtn" class="nav-btn active" onclick="showSection('marketplace')">Marketplace</button>
+            <button type="button" id="navLearnBtn" class="nav-btn" onclick="showSection('learn')">📚 Learn Farming</button>
+            <button type="button" class="nav-btn" onclick="openModal('farmerModal')">+ Sell Produce</button>
+            <button type="button" class="cart-btn" onclick="openModal('cartModal')">
+                🛒 Cart (<span id="cartCount">0</span>)
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Banner -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Fresh Farm Produce & Healthy Livestock, Straight From the Source</h2>
+            <p>Connecting verified crop and livestock farmers directly to buyers across Kenya.</p>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search maize, dairy cows, broilers, tomatoes..." onkeyup="filterProducts()">
+                <div class="location-search-box">
+                    <input type="text" id="buyerLocationSearch" placeholder="📍 Your location (e.g. Machakos, Nakuru)" onkeyup="syncBuyerLocation(this.value)">
+                </div>
+                <button type="button" onclick="filterProducts()">Find Nearest</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Marketplace Section -->
+    <main id="marketplaceSection" class="container">
+        <!-- Nearest Farmer Location Selector -->
+        <div class="nearest-banner">
+            <div>
+                <strong>📍 Nearest Farmers Filter:</strong>
+                <span id="locationStatusText" style="color:var(--muted); font-size:0.88rem;">Specify your town or county to prioritize farmers closest to you.</span>
+            </div>
+            <div class="nearest-controls">
+                <select id="buyerLocationSelect" onchange="selectBuyerLocation(this.value)">
+                    <option value="">-- Choose Your Location --</option>
+                    <option value="Machakos">Machakos</option>
+                    <option value="Nakuru">Nakuru</option>
+                    <option value="Eldoret">Eldoret (Uasin Gishu)</option>
+                    <option value="Kiambu">Kiambu</option>
+                    <option value="Nairobi">Nairobi</option>
+                    <option value="Kisumu">Kisumu</option>
+                    <option value="Meru">Meru</option>
+                    <option value="Kitale">Kitale (Trans Nzoia)</option>
+                    <option value="Nyeri">Nyeri</option>
+                    <option value="Bungoma">Bungoma</option>
+                </select>
+                <button type="button" class="clear-loc-btn" onclick="clearBuyerLocation()">Reset Location</button>
+            </div>
+        </div>
+
+        <div class="filter-bar">
+            <div class="category-tabs">
+                <button type="button" class="tab active" onclick="setCategory('ALL', this)">All Produce</button>
+                <button type="button" class="tab" onclick="setCategory('CROPS', this)">🌾 Plant & Crop Farmers</button>
+                <button type="button" class="tab" onclick="setCategory('LIVESTOCK', this)">🐄 Livestock Farmers</button>
+            </div>
+            <div id="backendStatus" class="status-badge">🟢 Market Online (Ready)</div>
+        </div>
+
+        <div id="productGrid" class="product-grid">
+            <!-- Products dynamically loaded here -->
+        </div>
+    </main>
+
+    <!-- Farming Learning Hub Section (YouTube Guides) -->
+    <section id="learnSection" class="container hidden">
+        <div class="learn-header">
+            <div>
+                <h2>📚 Farmer & Buyer Learning Hub (YouTube Guides)</h2>
+                <p style="color:var(--muted); font-size:0.9rem;">Watch practical tutorials on crop farming, livestock care, irrigation, and agribusiness.</p>
+            </div>
+            <button type="button" class="btn-secondary" onclick="showSection('marketplace')">← Back to Market</button>
+        </div>
+
+        <div class="filter-bar">
+            <div class="category-tabs">
+                <button type="button" class="tab active" onclick="setLearnTopic('ALL', this)">All Farming Types</button>
+                <button type="button" class="tab" onclick="setLearnTopic('CROPS', this)">🌾 Crop Farming</button>
+                <button type="button" class="tab" onclick="setLearnTopic('LIVESTOCK', this)">🐄 Livestock & Poultry</button>
+                <button type="button" class="tab" onclick="setLearnTopic('AGRIBUSINESS', this)">💧 Irrigation & Agribusiness</button>
+            </div>
+            <div class="status-badge">🎥 Curated YouTube Resources</div>
+        </div>
+
+        <div id="learnGrid" class="learn-grid">
+            <!-- Farming learning cards loaded here -->
+        </div>
+    </section>
+
+    <!-- Main Admin Dashboard Section (Hidden until authenticated) -->
+    <section id="adminSection" class="container hidden">
+        <div class="admin-header">
+            <div>
+                <h2>🛡️ Hentect Main Admin Control Panel</h2>
+                <p>Approve, reject, or remove farmer listings before they go live on the market.</p>
+            </div>
+            <button type="button" class="btn-secondary" onclick="showSection('marketplace')">← Back to Market</button>
+        </div>
+
+        <div class="admin-stats">
+            <div class="stat-card">
+                <h3 id="statTotal">0</h3>
+                <p>Total Listings</p>
+            </div>
+            <div class="stat-card pending">
+                <h3 id="statPending">0</h3>
+                <p>Pending Approval</p>
+            </div>
+            <div class="stat-card approved">
+                <h3 id="statApproved">0</h3>
+                <p>Live Approved</p>
+            </div>
+        </div>
+
+        <div class="table-wrapper">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Farmer & Phone</th>
+                        <th>Price & Stock</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Admin Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="adminTableBody">
+                    <!-- Admin rows loaded here -->
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Admin Login Security Modal -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content" style="max-width: 420px; text-align: center;">
+            <span class="close" onclick="closeModal('adminLoginModal')">&times;</span>
+            <div style="font-size: 2.5rem; margin-bottom: 10px;">🔐</div>
+            <h2>Admin Authentication</h2>
+            <p class="modal-sub">Enter authorized Hentect Admin PIN to access management controls.</p>
+            
+            <form onsubmit="verifyAdminLogin(event)">
+                <div class="form-group" style="text-align: left; margin-bottom: 15px;">
+                    <label>Admin Passcode / PIN *</label>
+                    <input type="password" id="adminPinInput" required placeholder="Enter admin PIN">
+                </div>
+                <button type="submit" class="btn-primary full-width">Authenticate & Open Admin</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Farmer Sell Produce Modal -->
+    <div id="farmerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('farmerModal')">&times;</span>
+            <h2>🚜 Farmer Listing Portal</h2>
+            <p class="modal-sub">Post your crops or livestock with pictures. Listings go live once approved by Hentect Admin.</p>
+            
+            <form id="farmerForm" onsubmit="submitProduct(event)">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Farmer / Farm Name *</label>
+                        <input type="text" id="farmerName" required placeholder="e.g., Kamau Fresh Farms">
+                    </div>
+                    <div class="form-group">
+                        <label>Phone / WhatsApp Number *</label>
+                        <input type="tel" id="farmerPhone" required placeholder="e.g., 0712345678">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Farming Sector *</label>
+                        <select id="category" required>
+                            <option value="CROPS">Plant / Crop Farming</option>
+                            <option value="LIVESTOCK">Livestock Farming</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Sub-Category *</label>
+                        <input type="text" id="subCategory" required placeholder="e.g., Dairy Cattle, Poultry, Grains, Vegetables">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Product Title *</label>
+                    <input type="text" id="title" required placeholder="e.g., Friesian Dairy Heifer or Dry White Maize">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Price (KES) *</label>
+                        <input type="number" id="price" required min="1" placeholder="e.g., 4500">
+                    </div>
+                    <div class="form-group">
+                        <label>Unit *</label>
+                        <input type="text" id="unit" required placeholder="e.g., per 90kg Bag, per Kg, per Head">
+                    </div>
+                    <div class="form-group">
+                        <label>Available Qty *</label>
+                        <input type="number" id="quantityAvailable" required min="1" placeholder="e.g., 20">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Farm Location (County/Town) *</label>
+                        <input type="text" id="location" required placeholder="e.g., Machakos, Eldoret, Nakuru">
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Picture OR Paste Image URL *</label>
+                        <input type="file" id="imageFile" accept="image/*" style="margin-bottom: 6px; padding: 6px;">
+                        <input type="url" id="imageUrl" placeholder="Or paste image link https://...">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary full-width">Submit Listing for Admin Approval</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Shopping Cart & Direct Farmer Contact Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('cartModal')">&times;</span>
+            <h2>🛒 Your Agro Cart</h2>
+            <div id="cartItemsContainer" class="cart-items"></div>
+            
+            <div class="cart-summary">
+                <h3>Estimated Total: KES <span id="cartTotal">0</span></h3>
+            </div>
+
+            <div class="checkout-box">
+                <p class="checkout-prompt">
+                    📞 No website payment is taken here. Go to your phone call to call the farmer directly, or chat them directly on WhatsApp.
+                </p>
+
+                <div class="checkout-actions">
+                    <button type="button" class="btn-whatsapp" onclick="checkoutWhatsApp()">💬 Chat Farmer on WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 <strong>Hentect Agro Market</strong>. Built with Java Spring Boot, SQL, HTML5, CSS3 & JS.</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // 0. WELCOME ANIMATION BEFORE OPENING SITE (4 SECONDS)
+        // ==========================================
+        function runWelcomeAnimation() {
+            const overlay = document.getElementById('welcomeOverlay');
+            if (!overlay) return;
+
+            setTimeout(() => {
+                overlay.classList.add('hide-welcome');
+                setTimeout(() => {
+                    if (overlay && overlay.parentNode) {
+                        overlay.remove();
+                    }
+                }, 700);
+            }, 4000);
+        }
+
+        let submitBubbleTimeout = null;
+        function showTransparentBubble(message) {
+            const bubble = document.getElementById('submitBubble');
+            if (!bubble) return;
+            bubble.textContent = message;
+            bubble.classList.add('show');
+            clearTimeout(submitBubbleTimeout);
+            submitBubbleTimeout = setTimeout(() => {
+                bubble.classList.remove('show');
+            }, 5000);
+        }
+
+        // ==========================================
+        // 1. INITIAL SAMPLE DATA, LEARNING HUB & STATE
+        // ==========================================
+        const DEFAULT_PRODUCTS = [
+            {
+                id: 101,
+                farmerName: "Mwangi Highlands Farm",
+                farmerPhone: "0712345678",
+                category: "CROPS",
+                subCategory: "Grains",
+                title: "Grade 1 Dry White Maize",
+                price: 4200,
+                unit: "per 90kg Bag",
+                quantityAvailable: 45,
+                location: "Eldoret, Uasin Gishu",
+                imageUrl: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=800&q=80",
+                status: "APPROVED",
+                comments: [
+                    {
+                        id: 1,
+                        buyerName: "Peter K.",
+                        text: "Is the moisture level well dried for storage?",
+                        farmerReply: "Yes, properly dried and stored on pallets. Call or WhatsApp to negotiate bulk bags."
+                    }
+                ]
+            },
+            {
+                id: 102,
+                farmerName: "Rift Valley Dairy Breeders",
+                farmerPhone: "0722987654",
+                category: "LIVESTOCK",
+                subCategory: "Dairy Cattle",
+                title: "Pure Friesian In-Calf Heifer",
+                price: 85000,
+                unit: "per Head",
+                quantityAvailable: 6,
+                location: "Nakuru",
+                imageUrl: "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80",
+                status: "APPROVED",
+                comments: []
+            },
+            {
+                id: 103,
+                farmerName: "Machakos Fresh Greens",
+                farmerPhone: "0733456123",
+                category: "CROPS",
+                subCategory: "Vegetables",
+                title: "Organic Red Roma Tomatoes",
+                price: 3500,
+                unit: "per Wooden Crate",
+                quantityAvailable: 30,
+                location: "Machakos",
+                imageUrl: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
+                status: "APPROVED",
+                comments: []
+            },
+            {
+                id: 104,
+                farmerName: "Kuku Bora Poultry Farm",
+                farmerPhone: "0700112233",
+                category: "LIVESTOCK",
+                subCategory: "Poultry",
+                title: "Improved Kienyeji Mature Hens",
+                price: 1100,
+                unit: "per Bird",
+                quantityAvailable: 120,
+                location: "Kiambu",
+                imageUrl: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80",
+                status: "APPROVED",
+                comments: []
+            }
+        ];
+
+        const FARMING_GUIDES = [
+            {
+                id: "g1",
+                topic: "CROPS",
+                badge: "Crop Farming • Maize & Grains",
+                title: "Maize Farming & Post-Harvest Drying Guide",
+                description: "Learn land preparation, spacing, pest control, and proper drying techniques to prevent aflatoxins and preserve grain quality.",
+                thumbnail: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=800&q=80",
+                youtubeUrl: "https://www.youtube.com/results?search_query=maize+farming+guide+for+beginners"
+            },
+            {
+                id: "g2",
+                topic: "CROPS",
+                badge: "Crop Farming • Horticulture",
+                title: "Open-Field & Greenhouse Tomato Production",
+                description: "Practical lessons on nursery management, transplanting, blight prevention, and high-yield harvesting for market buyers.",
+                thumbnail: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=800&q=80",
+                youtubeUrl: "https://www.youtube.com/results?search_query=tomato+farming+step+by+step+guide"
+            },
+            {
+                id: "g3",
+                topic: "LIVESTOCK",
+                badge: "Livestock • Dairy Cattle",
+                title: "Dairy Cow Feeding, Housing & Milk Yield Tips",
+                description: "Discover balanced fodder mixes, clean zero-grazing/paddock housing, and daily herd health practices to boost milk output.",
+                thumbnail: "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=800&q=80",
+                youtubeUrl: "https://www.youtube.com/results?search_query=dairy+cattle+farming+feeding+and+management"
+            },
+            {
+                id: "g4",
+                topic: "LIVESTOCK",
+                badge: "Livestock • Poultry Farming",
+                title: "Broiler & Kienyeji Poultry Management",
+                description: "Step-by-step brooder setup, vaccination schedules, feed conversion ratios, and disease prevention for healthy flocks.",
+                thumbnail: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=800&q=80",
+                youtubeUrl: "https://www.youtube.com/results?search_query=poultry+farming+kienyeji+and+broilers+guide"
+            },
+            {
+                id: "g5",
+                topic: "AGRIBUSINESS",
+                badge: "Irrigation & Water",
+                title: "Drip Irrigation & Farm Water Harvesting",
+                description: "Save water and irrigate crops reliably during dry spells using drip kits, farm ponds, and solar water pumping setups.",
+                thumbnail: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=800&q=80",
+                youtubeUrl: "https://www.youtube.com/results?search_query=drip+irrigation+system+for+small+farms"
+            },
+            {
+                id: "g6",
+                topic: "AGRIBUSINESS",
+                badge: "Agribusiness • Soil & Compost",
+                title: "Composting, Soil Health & Farm Record Keeping",
+                description: "Build rich organic compost from farm waste and track input costs, yields, and profits like a commercial agribusiness.",
+                thumbnail: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80",
+                youtubeUrl: "https://www.youtube.com/results?search_query=organic+composting+and+soil+health+farming"
+            }
+        ];
+
+        // Regional proximity graph (in approx km between key Kenyan towns/counties)
+        const LOCATION_COORDS = {
+            "machakos": { lat: -1.5177, lon: 37.2634 },
+            "nairobi": { lat: -1.2921, lon: 36.8219 },
+            "kiambu": { lat: -1.1714, lon: 36.8356 },
+            "nakuru": { lat: -0.3031, lon: 36.0800 },
+            "eldoret": { lat: 0.5143, lon: 35.2698 },
+            "uasin gishu": { lat: 0.5143, lon: 35.2698 },
+            "kisumu": { lat: -0.0917, lon: 34.7680 },
+            "meru": { lat: 0.0469, lon: 37.6559 },
+            "kitale": { lat: 1.0157, lon: 35.0062 },
+            "trans nzoia": { lat: 1.0157, lon: 35.0062 },
+            "nyeri": { lat: -0.4201, lon: 36.9476 },
+            "bungoma": { lat: 0.5635, lon: 34.5606 }
+        };
+
+        let products = JSON.parse(localStorage.getItem('hentect_agro_products')) || DEFAULT_PRODUCTS;
+        products = products.map(p => ({ ...p, comments: Array.isArray(p.comments) ? p.comments : [] }));
+
+        let cart = JSON.parse(localStorage.getItem('hentect_agro_cart')) || [];
+        let currentCategory = 'ALL';
+        let currentLearnTopic = 'ALL';
+        let buyerLocation = localStorage.getItem('hentect_buyer_location') || '';
+
+        function saveProducts() {
+            localStorage.setItem('hentect_agro_products', JSON.stringify(products));
+        }
+
+        function saveCart() {
+            localStorage.setItem('hentect_agro_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        // ==========================================
+        // 2. TRIPLE-TAP HENTECT BRAND FOR ADMIN & MODALS
+        // ==========================================
+        const hentectBrandTrigger = document.getElementById('hentectBrandTrigger');
+        let tapCount = 0;
+        let tapTimer = null;
+
+        hentectBrandTrigger.addEventListener('click', function() {
+            tapCount += 1;
+            clearTimeout(tapTimer);
+            if (tapCount >= 3) {
+                tapCount = 0;
+                openModal('adminLoginModal');
+            } else {
+                tapTimer = setTimeout(() => {
+                    tapCount = 0;
+                }, 650);
+            }
+        });
+
+        function openModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('open');
+                modal.style.display = 'block';
+                if (modalId === 'cartModal') updateCartUI();
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('open');
+                modal.style.display = 'none';
+            }
+        }
+
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('open');
+                e.target.style.display = 'none';
+            }
+        });
+
+        // ==========================================
+        // 3. NAVIGATION & ADMIN AUTHENTICATION
+        // ==========================================
+        function showSection(section) {
+            const marketSec = document.getElementById('marketplaceSection');
+            const learnSec = document.getElementById('learnSection');
+            const adminSec = document.getElementById('adminSection');
+            const marketBtn = document.getElementById('navMarketBtn');
+            const learnBtn = document.getElementById('navLearnBtn');
+
+            marketSec.classList.add('hidden');
+            learnSec.classList.add('hidden');
+            adminSec.classList.add('hidden');
+            marketBtn.classList.remove('active');
+            learnBtn.classList.remove('active');
+
+            if (section === 'admin') {
+                adminSec.classList.remove('hidden');
+                renderAdminTable();
+            } else if (section === 'learn') {
+                learnSec.classList.remove('hidden');
+                learnBtn.classList.add('active');
+                renderLearningHub();
+            } else {
+                marketSec.classList.remove('hidden');
+                marketBtn.classList.add('active');
+                renderProducts();
+            }
+        }
+
+        function verifyAdminLogin(event) {
+            event.preventDefault();
+            const pin = document.getElementById('adminPinInput').value.trim();
+            if (pin === '41542621') {
+                closeModal('adminLoginModal');
+                document.getElementById('adminPinInput').value = '';
+                showSection('admin');
+            } else {
+                alert('❌ Invalid Admin PIN! Access Denied.');
+            }
+        }
+
+        // ==========================================
+        // 4. BUYER LOCATION & NEAREST FARMERS LOGIC
+        // ==========================================
+        function findCoordsForText(locText) {
+            const cleaned = (locText || '').toLowerCase().trim();
+            if (!cleaned) return null;
+            for (const key of Object.keys(LOCATION_COORDS)) {
+                if (cleaned.includes(key)) {
+                    return { key, ...LOCATION_COORDS[key] };
+                }
+            }
+            return null;
+        }
+
+        function calcDistanceKm(c1, c2) {
+            if (!c1 || !c2) return null;
+            const R = 6371;
+            const dLat = (c2.lat - c1.lat) * Math.PI / 180;
+            const dLon = (c2.lon - c1.lon) * Math.PI / 180;
+            const a =
+                Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+                Math.cos(c1.lat * Math.PI / 180) * Math.cos(c2.lat * Math.PI / 180) *
+                Math.sin(dLon / 2) * Math.sin(dLon / 2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            return Math.round(R * c);
+        }
+
+        function applyBuyerLocation(locValue) {
+            buyerLocation = (locValue || '').trim();
+            localStorage.setItem('hentect_buyer_location', buyerLocation);
+
+            const searchInput = document.getElementById('buyerLocationSearch');
+            const selectInput = document.getElementById('buyerLocationSelect');
+            if (searchInput && searchInput.value !== buyerLocation) searchInput.value = buyerLocation;
+
+            if (selectInput) {
+                const matchedOption = Array.from(selectInput.options).find(
+                    opt => opt.value && buyerLocation.toLowerCase().includes(opt.value.toLowerCase())
+                );
+                selectInput.value = matchedOption ? matchedOption.value : '';
+            }
+
+            const statusEl = document.getElementById('locationStatusText');
+            if (buyerLocation) {
+                statusEl.innerHTML = `Showing farmers nearest to <strong style="color:var(--primary-dark);">📍 ${buyerLocation}</strong> (sorted closest first).`;
+            } else {
+                statusEl.textContent = "Specify your town or county to prioritize farmers closest to you.";
+            }
+
+            renderProducts();
+        }
+
+        function syncBuyerLocation(val) {
+            applyBuyerLocation(val);
+        }
+
+        function selectBuyerLocation(val) {
+            applyBuyerLocation(val);
+        }
+
+        function clearBuyerLocation() {
+            applyBuyerLocation('');
+        }
+
+        // ==========================================
+        // 5. MARKETPLACE RENDERING, FILTERING & COMMENTS
+        // ==========================================
+        function setCategory(cat, btnElement) {
+            currentCategory = cat;
+            document.querySelectorAll('#marketplaceSection .tab').forEach(t => t.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+            renderProducts();
+        }
+
+        function filterProducts() {
+            renderProducts();
+        }
+
+        function addComment(event, productId) {
+            event.preventDefault();
+            const nameInput = document.getElementById(`commenterName-${productId}`);
+            const textInput = document.getElementById(`commentText-${productId}`);
+            const buyerName = nameInput.value.trim() || 'Buyer';
+            const text = textInput.value.trim();
+            if (!text) return;
+
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+
+            prod.comments.push({
+                id: Date.now(),
+                buyerName,
+                text,
+                farmerReply: ''
+            });
+
+            saveProducts();
+            renderProducts();
+        }
+
+        function submitFarmerReply(event, productId, commentId) {
+            event.preventDefault();
+            const replyInput = document.getElementById(`replyInput-${productId}-${commentId}`);
+            const replyText = replyInput.value.trim();
+            if (!replyText) return;
+
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+
+            const comment = prod.comments.find(c => c.id === commentId);
+            if (!comment) return;
+
+            comment.farmerReply = replyText;
+            saveProducts();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productGrid');
+            const searchQuery = (document.getElementById('searchInput').value || '').toLowerCase();
+            const buyerCoords = findCoordsForText(buyerLocation);
+
+            let approvedProducts = products.filter(p => {
+                if (p.status !== 'APPROVED') return false;
+                if (currentCategory !== 'ALL' && p.category !== currentCategory) return false;
+                if (searchQuery) {
+                    const haystack = `${p.title} ${p.subCategory} ${p.location} ${p.farmerName} ${p.farmerPhone}`.toLowerCase();
+                    if (!haystack.includes(searchQuery)) return false;
+                }
+                return true;
+            });
+
+            // Compute proximity score if buyer has specified a location
+            approvedProducts = approvedProducts.map(p => {
+                let distanceKm = null;
+                let exactMatch = false;
+
+                if (buyerLocation) {
+                    const locLower = (p.location || '').toLowerCase();
+                    const buyerLower = buyerLocation.toLowerCase();
+                    if (locLower.includes(buyerLower) || buyerLower.includes(locLower)) {
+                        exactMatch = true;
+                        distanceKm = 0;
+                    } else {
+                        const prodCoords = findCoordsForText(p.location);
+                        if (buyerCoords && prodCoords) {
+                            distanceKm = calcDistanceKm(buyerCoords, prodCoords);
+                        }
+                    }
+                }
+
+                return { ...p, distanceKm, exactMatch };
+            });
+
+            if (buyerLocation) {
+                approvedProducts.sort((a, b) => {
+                    if (a.exactMatch && !b.exactMatch) return -1;
+                    if (!a.exactMatch && b.exactMatch) return 1;
+                    if (a.distanceKm !== null && b.distanceKm !== null) return a.distanceKm - b.distanceKm;
+                    if (a.distanceKm !== null) return -1;
+                    if (b.distanceKm !== null) return 1;
+                    return 0;
+                });
+            }
+
+            if (approvedProducts.length === 0) {
+                grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px; background:white; border-radius:10px;">
+                    <h3>No approved produce matching your search yet.</h3>
+                    <p style="color:var(--muted); margin-top:6px;">Click "+ Sell Produce" to post a listing!</p>
+                </div>`;
+                return;
+            }
+
+            grid.innerHTML = approvedProducts.map(p => {
+                let proximityHtml = '';
+                if (buyerLocation) {
+                    if (p.exactMatch) {
+                        proximityHtml = `<span class="proximity-tag exact-match">📍 In Your Area (${buyerLocation})</span>`;
+                    } else if (p.distanceKm !== null) {
+                        proximityHtml = `<span class="proximity-tag">🚗 ~${p.distanceKm} km from ${buyerLocation}</span>`;
+                    }
+                }
+
+                const commentsHtml = (p.comments || []).map(c => `
+                    <div class="comment-item">
+                        <div class="comment-author">💬 ${c.buyerName}:</div>
+                        <div class="comment-text">${c.text}</div>
+                        ${c.farmerReply ? `<div class="farmer-reply-box"><strong>👨‍🌾 ${p.farmerName} replied:</strong> ${c.farmerReply}</div>` : ''}
+                        <form class="reply-form" onsubmit="submitFarmerReply(event, ${p.id}, ${c.id})">
+                            <input type="text" id="replyInput-${p.id}-${c.id}" placeholder="Farmer reply..." required>
+                            <button type="submit">Reply</button>
+                        </form>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="product-card">
+                        <img src="${p.imageUrl || 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80'}" 
+                             alt="${p.title}" class="product-img"
+                             onerror="this.src='https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80'">
+                        <div class="product-body">
+                            ${proximityHtml}
+                            <span class="badge ${p.category}">${p.category} • ${p.subCategory}</span>
+                            <h3 class="product-title">${p.title}</h3>
+                            <div class="product-meta">
+                                📍 <strong>${p.location}</strong><br>
+                                👨‍🌾 ${p.farmerName} • Stock: <strong>${p.quantityAvailable}</strong> (${p.unit})
+                            </div>
+                            <div class="farmer-phone-box">
+                                <span>📞 Farmer Phone:</span>
+                                <a href="tel:${p.farmerPhone}">${p.farmerPhone}</a>
+                            </div>
+                            <div class="card-actions">
+                                <button type="button" class="btn-primary" onclick="addToCart(${p.id})">🛒 Add to Cart</button>
+                                <button type="button" class="btn-wa-direct" onclick="contactFarmerWhatsApp('${p.farmerPhone}', '${p.title.replace(/'/g, "\\'")}')">💬 Chat</button>
+                            </div>
+
+                            <div class="comments-section">
+                                <div class="comments-header">💭 Live Comments (${(p.comments || []).length})</div>
+                                <div class="comment-list">
+                                    ${commentsHtml || '<div style="font-size:0.76rem; color:var(--muted);">No comments yet. Ask the farmer a question below.</div>'}
+                                </div>
+                                <form class="comment-form" onsubmit="addComment(event, ${p.id})">
+                                    <div class="comment-form-row">
+                                        <input type="text" id="commenterName-${p.id}" placeholder="Your name">
+                                        <input type="text" id="commentText-${p.id}" placeholder="Write a comment..." required>
+                                    </div>
+                                    <button type="submit">Post Comment</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 6. FARMING LEARNING HUB RENDERING
+        // ==========================================
+        function setLearnTopic(topic, btnElement) {
+            currentLearnTopic = topic;
+            document.querySelectorAll('#learnSection .tab').forEach(t => t.classList.remove('active'));
+            if (btnElement) btnElement.classList.add('active');
+            renderLearningHub();
+        }
+
+        function renderLearningHub() {
+            const grid = document.getElementById('learnGrid');
+            const filtered = FARMING_GUIDES.filter(g => currentLearnTopic === 'ALL' || g.topic === currentLearnTopic);
+
+            grid.innerHTML = filtered.map(guide => `
+                <div class="learn-card">
+                    <img src="${guide.thumbnail}" alt="${guide.title}" class="learn-thumb"
+                         onerror="this.src='https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80'">
+                    <div class="learn-body">
+                        <span class="learn-topic">${guide.badge}</span>
+                        <h3 class="learn-title">${guide.title}</h3>
+                        <p class="learn-desc">${guide.description}</p>
+                        <a href="${guide.youtubeUrl}" target="_blank" rel="noopener noreferrer" class="yt-link-btn">
+                            ▶ Watch on YouTube
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==========================================
+        // 7. FARMER LISTING SUBMISSION (WITH FILE OR URL)
+        // ==========================================
+        function submitProduct(event) {
+            event.preventDefault();
+
+            const fileInput = document.getElementById('imageFile');
+            const urlInput = document.getElementById('imageUrl').value.trim();
+
+            const finalizeSubmission = (finalImageUrl) => {
+                const newProduct = {
+                    id: Date.now(),
+                    farmerName: document.getElementById('farmerName').value.trim(),
+                    farmerPhone: document.getElementById('farmerPhone').value.trim(),
+                    category: document.getElementById('category').value,
+                    subCategory: document.getElementById('subCategory').value.trim(),
+                    title: document.getElementById('title').value.trim(),
+                    price: Number(document.getElementById('price').value),
+                    unit: document.getElementById('unit').value.trim(),
+                    quantityAvailable: Number(document.getElementById('quantityAvailable').value),
+                    location: document.getElementById('location').value.trim(),
+                    imageUrl: finalImageUrl || 'https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&w=800&q=80',
+                    status: 'PENDING',
+                    comments: []
+                };
+
+                products.unshift(newProduct);
+                saveProducts();
+                document.getElementById('farmerForm').reset();
+                closeModal('farmerModal');
+                showTransparentBubble('Thank you for choosing hentech agro market your product will be on market after admin approval');
+            };
+
+            if (fileInput.files && fileInput.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    finalizeSubmission(e.target.result);
+                };
+                reader.readAsDataURL(fileInput.files[0]);
+            } else {
+                finalizeSubmission(urlInput);
+            }
+        }
+
+        // ==========================================
+        // 8. ADMIN CONTROLS (APPROVE / REJECT / DELETE)
+        // ==========================================
+        function renderAdminTable() {
+            document.getElementById('statTotal').textContent = products.length;
+            document.getElementById('statPending').textContent = products.filter(p => p.status === 'PENDING').length;
+            document.getElementById('statApproved').textContent = products.filter(p => p.status === 'APPROVED').length;
+
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = products.map(p => `
+                <tr>
+                    <td>#${String(p.id).slice(-4)}</td>
+                    <td><strong>${p.title}</strong></td>
+                    <td>${p.category} (${p.subCategory})</td>
+                    <td>${p.farmerName}<br><small>${p.farmerPhone}</small></td>
+                    <td>KES ${Number(p.price).toLocaleString()} ${p.unit}<br><small>Qty: ${p.quantityAvailable}</small></td>
+                    <td>${p.location}</td>
+                    <td><span class="status-pill status-${p.status}">${p.status}</span></td>
+                    <td>
+                        <button type="button" class="action-btn btn-approve" onclick="updateProductStatus(${p.id}, 'APPROVED')">Approve</button>
+                        <button type="button" class="action-btn btn-reject" onclick="updateProductStatus(${p.id}, 'REJECTED')">Reject</button>
+                        <button type="button" class="action-btn btn-delete" onclick="deleteProduct(${p.id})">Delete</button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateProductStatus(id, newStatus) {
+            const item = products.find(p => p.id === id);
+            if (item) {
+                item.status = newStatus;
+                saveProducts();
+                renderAdminTable();
+            }
+        }
+
+        function deleteProduct(id) {
+            if (confirm('Are you sure you want to permanently delete this listing?')) {
+                products = products.filter(p => p.id !== id);
+                saveProducts();
+                renderAdminTable();
+            }
+        }
+
+        // ==========================================
+        // 9. CART & DIRECT CALL / WHATSAPP FLOW
+        // ==========================================
+        function addToCart(productId) {
+            const prod = products.find(p => p.id === productId);
+            if (!prod) return;
+
+            const existing = cart.find(c => c.id === productId);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    id: prod.id,
+                    title: prod.title,
+                    price: prod.price,
+                    unit: prod.unit,
+                    qty: 1,
+                    farmerName: prod.farmerName,
+                    farmerPhone: prod.farmerPhone
+                });
+            }
+            saveCart();
+            alert(`🛒 Added "${prod.title}" to cart! Open Cart to go to phone call and call ${prod.farmerName} (${prod.farmerPhone}) or chat them on WhatsApp.`);
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(c => c.id !== productId);
+            saveCart();
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+
+            const container = document.getElementById('cartItemsContainer');
+            const totalEl = document.getElementById('cartTotal');
+
+            if (cart.length === 0) {
+                container.innerHTML = '<p style="color:var(--muted); text-align:center; padding:15px;">Your agro cart is empty.</p>';
+                totalEl.textContent = '0';
+                return;
+            }
+
+            let grandTotal = 0;
+            container.innerHTML = cart.map(item => {
+                const prod = products.find(p => p.id === item.id) || {};
+                const farmerPhone = item.farmerPhone || prod.farmerPhone || '0700000000';
+                const farmerName = item.farmerName || prod.farmerName || 'Farmer';
+                const sub = item.price * item.qty;
+                grandTotal += sub;
+                return `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.title}</strong><br>
+                            <small>KES ${item.price.toLocaleString()} x ${item.qty} (${item.unit})</small><br>
+                            <small style="color:var(--primary-dark); font-weight:600;">👨‍🌾 ${farmerName} • 📞 ${farmerPhone}</small>
+                        </div>
+                        <div class="cart-item-actions">
+                            <strong>KES ${sub.toLocaleString()}</strong>
+                            <a href="tel:${farmerPhone}" class="cart-call-link">📞 Call Farmer</a>
+                            <button type="button" class="cart-wa-btn" onclick="contactFarmerWhatsApp('${farmerPhone}', '${item.title.replace(/'/g, "\\'")}')">💬 WhatsApp</button>
+                            <button type="button" onclick="removeFromCart(${item.id})" style="background:#fee2e2; color:#991b1b; border:none; padding:4px 8px; border-radius:4px; cursor:pointer;">✕</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            totalEl.textContent = grandTotal.toLocaleString();
+        }
+
+        function contactFarmerWhatsApp(phone, title) {
+            let cleanPhone = (phone || '').replace(/\D/g, '');
+            if (cleanPhone.startsWith('0')) cleanPhone = '254' + cleanPhone.slice(1);
+            if (!cleanPhone) cleanPhone = '254700000000';
+            const msg = encodeURIComponent(`Hello! I saw your listing for "${title}" on Hentect Agro Market and I am interested.`);
+            window.open(`https://wa.me/${cleanPhone}?text=${msg}`, '_blank');
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) return alert('Your cart is empty! Please go to phone call and call the farmer or add produce to your cart first.');
+            const firstItem = cart[0];
+            const prod = products.find(p => p.id === firstItem.id) || {};
+            let targetPhone = (firstItem.farmerPhone || prod.farmerPhone || '254700000000').replace(/\D/g, '');
+            if (targetPhone.startsWith('0')) targetPhone = '254' + targetPhone.slice(1);
+            const itemsList = cart.map(i => `• ${i.title} (${i.qty} x KES ${i.price})`).join('\n');
+            const total = document.getElementById('cartTotal').textContent;
+            const msg = encodeURIComponent(`Hello! I would like to arrange this order from Hentect Agro Market:\n\n*Items:*\n${itemsList}\n\n*Estimated Total: KES ${total}*`);
+            window.open(`https://wa.me/${targetPhone}?text=${msg}`, '_blank');
+        }
+
+        // Initialize app on load
+        runWelcomeAnimation();
+        applyBuyerLocation(buyerLocation);
+        renderLearningHub();
+        updateCartUI();
+    </script>
 </body>
 </html>
